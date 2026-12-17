@@ -40,6 +40,10 @@
   .slot .cnt { position:absolute; top:2px; right:3px; font-size:.62rem; background:#000; padding:0 4px; }
   .slot.r-common { border-color:#5a6275; } .slot.r-rare { border-color:#1f6fae; }
   .slot.r-epic { border-color:#7a42c4; } .slot.r-legend { border-color:#c98a00; }
+  .rk { display:flex; align-items:center; gap:8px; margin:6px 0; font-size:.85rem; }
+  .rk .nm { width:4.6em; white-space:nowrap; } .rk .bar { flex:1; height:14px; background:#14122a; border:2px solid var(--line); }
+  .rk .bar i { display:block; height:100%; } .rk .v { width:3em; text-align:right; color:var(--muted); }
+  [hidden] { display:none !important; }
   .link { background:none; border:0; color:var(--muted); font-family:inherit; text-decoration:underline; cursor:pointer; margin-top:14px; }
 
   /* 결과 카드 */
@@ -80,6 +84,11 @@
   <button class="link" id="reset">기록 초기화</button>
 </section>
 
+<section class="dex" id="rankBox" hidden>
+  <h2>모두의 운동 순위 <small id="rankSub"></small></h2>
+  <div id="rank"></div>
+</section>
+
 <div class="overlay" id="ov">
   <div class="card" id="card">
     <div class="rar" id="rar"></div><br>
@@ -93,6 +102,7 @@
 <div class="flash" id="flash"></div>
 <canvas id="fx"></canvas>
 
+<script src="config.js" onerror="void 0"></script>
 <script>
 /* ============ 도트 그리기 도구 (24x24 그리드) ============ */
 const C = { skin:'#f2b988', hair:'#4a2e1b', dark:'#2b2433', red:'#e63946', blue:'#2a6fdb', white:'#ffffff', yel:'#ffd23f',
@@ -315,10 +325,21 @@ function tick(){ fc.clearRect(0,0,fx.width,fx.height);
 /* ============ (선택) Supabase 연동 — config.js 가 있을 때만 동작 ============ */
 function logPull(s){ try{ const cfg=window.SUPABASE_CONFIG; if(!cfg||!cfg.url||!cfg.anonKey) return;
   fetch(cfg.url+'/rest/v1/pulls',{ method:'POST', headers:{ apikey:cfg.anonKey, Authorization:'Bearer '+cfg.anonKey, 'Content-Type':'application/json', Prefer:'return=minimal' },
-    body:JSON.stringify({ sport_id:s.id, rarity:s.rar }) }).catch(()=>{}); }catch(e){} }
+    body:JSON.stringify({ sport_id:s.id, rarity:s.rar }) }).then(()=>loadRank()).catch(()=>{}); }catch(e){} }
 
-renderStats(); renderDex();
+async function loadRank(){ try{ const cfg=window.SUPABASE_CONFIG; if(!cfg||!cfg.url||!cfg.anonKey) return;
+  const r=await fetch(cfg.url+'/rest/v1/pulls?select=sport_id&order=id.desc&limit=5000',{ headers:{ apikey:cfg.anonKey, Authorization:'Bearer '+cfg.anonKey } });
+  if(!r.ok) return; const rows=await r.json(); const cnt={}; let tot=0;
+  for(const x of rows){ if(SPORTS.some(s=>s.id===x.sport_id)){ cnt[x.sport_id]=(cnt[x.sport_id]||0)+1; tot++; } }
+  const list=SPORTS.map(s=>[s,cnt[s.id]||0]).sort((a,b)=>b[1]-a[1]); const max=Math.max(1,list[0][1]);
+  $('rankSub').textContent='전체 '+tot+'회'; const box=$('rank'); box.innerHTML='';
+  for(const [s,n] of list){ const row=document.createElement('div'); row.className='rk';
+    const nm=document.createElement('span'); nm.className='nm'; nm.textContent=s.name;
+    const bar=document.createElement('span'); bar.className='bar'; const i=document.createElement('i'); i.style.width=(n/max*100)+'%'; i.style.background=RARITY[s.rar].color; bar.append(i);
+    const v=document.createElement('span'); v.className='v'; v.textContent=n; row.append(nm,bar,v); box.append(row); }
+  $('rankBox').hidden=false; }catch(e){} }
+
+renderStats(); renderDex(); loadRank();
 </script>
-<script src="config.js" onerror="void 0"></script>
 </body>
 </html>
