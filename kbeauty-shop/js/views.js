@@ -69,7 +69,7 @@
 
     const rec = hasP ? recommend(() => true, 10) : KB.products.slice().sort((a, b) => b.pop.kr - a.pop.kr).slice(0, 10);
     const top5 = KB.products.slice().sort((a, b) => b.pop.kr - a.pop.kr).slice(0, 5);
-    const trends = KB.TRENDS.map((t) => `<a class="acard" href="${t.href}"><div class="cover" style="background:hsl(${t.hue} 60% 62%);width:64px;min-height:64px;font-size:28px">${t.icon}</div><div class="tx"><h3>${t.title}</h3><p>${t.sum}</p></div></a>`).join("");
+    const trends = KB.TRENDS.map((t) => `<a class="acard" href="${t.href}"><div class="cover tilebox">${KB.tileSvg(t.icon, t.hue)}</div><div class="tx"><h3>${t.title}</h3><p>${t.sum}</p></div></a>`).join("");
     const arts = KB.ARTICLES.slice(0, 4).map(articleCard).join("");
     const brands = KB.BRANDS.map((b) => `<a class="chip" href="#/brand/${b.id}">${b.name}</a>`).join("");
 
@@ -406,7 +406,7 @@
 
   /* ---------- 매거진 ---------- */
   function articleCard(a, feature) {
-    return `<a class="acard ${feature ? "feature" : ""}" href="#/magazine/${a.id}"><div class="cover" style="background:hsl(${a.hue} 58% 60%)">${a.icon}</div><div class="tx"><span class="tag" style="align-self:flex-start">${a.cat}</span><h3>${e(a.title)}</h3><p>${e(a.sub)}</p></div></a>`;
+    return `<a class="acard ${feature ? "feature" : ""}" href="#/magazine/${a.id}"><div class="cover art">${KB.cover(a, !feature)}</div><div class="tx"><span class="tag" style="align-self:flex-start">${a.cat}</span><h3>${e(a.title)}</h3><p>${e(a.sub)}</p></div></a>`;
   }
   function magazine(q) {
     const cat = q.cat || "전체";
@@ -414,7 +414,7 @@
     const chips = KB.MAG_CATS.map((c) => `<a class="chip ${c === cat ? "on" : ""}" href="${KB.href("/magazine", { cat: c === "전체" ? "" : c })}">${c}</a>`).join("");
     return { title: "매거진", nav: "magazine", html: `<div class="page"><div class="title-row"><h1>📖 매거진</h1><p>뷰티 트렌드와 시장 이야기를 가볍게 읽어요 (샘플 콘텐츠)</p></div>
       <div class="chips">${chips}</div>
-      <div class="mag-grid" style="margin-top:10px"><a class="acard" href="#/style"><div class="cover" style="background:linear-gradient(135deg,#ff7a98,#8f7bff)">🌏</div><div class="tx"><span class="tag mint" style="align-self:flex-start">인터랙티브</span><h3>한국 vs 해외, 스타일링 비교</h3><p>나라를 골라 메이크업·스킨케어 성향을 비교해 보세요.</p></div></a>${list.map((a) => articleCard(a)).join("")}</div>${footer()}</div>` };
+      <div class="mag-grid" style="margin-top:10px"><a class="acard" href="#/style"><div class="cover tilebox">${KB.tileSvg("globe", 262)}</div><div class="tx"><span class="tag mint" style="align-self:flex-start">인터랙티브</span><h3>한국 vs 해외, 스타일링 비교</h3><p>나라를 골라 메이크업·스킨케어 성향을 비교해 보세요.</p></div></a>${list.map((a) => articleCard(a)).join("")}</div>${footer()}</div>` };
   }
   function renderBlock(b) {
     if (b.h) return `<h3>${b.h}</h3>`;
@@ -422,6 +422,7 @@
     if (b.ul) return `<ul>${b.ul.map((x) => `<li>${x}</li>`).join("")}</ul>`;
     if (b.tip) return `<div class="tip">💡 ${b.tip}</div>`;
     if (b.table) return `<div class="tbl"><table><thead><tr>${b.table.head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${b.table.rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    if (b.fig) return KB.FIG[b.fig] ? KB.FIG[b.fig]() : "";
     if (b.cta) return `<a class="btn" href="${b.cta.href}" style="margin-top:6px">${b.cta.t}</a>`;
     return "";
   }
@@ -430,7 +431,7 @@
     if (!a) return magazine({});
     const rel = KB.ARTICLES.filter((x) => x.id !== a.id && x.cat === a.cat).concat(KB.ARTICLES.filter((x) => x.cat !== a.cat)).slice(0, 3);
     return { title: a.title, nav: "magazine", html: `<div class="page"><a class="back" href="#/magazine">‹ 매거진</a>
-      <article class="article"><div class="cover" style="background:hsl(${a.hue} 58% 60%)">${a.icon}</div><div class="body"><div class="meta"><span class="tag">${a.cat}</span><span>${a.min}분 읽기</span></div><h1>${e(a.title)}</h1><p style="color:var(--mute)">${e(a.sub)}</p>${a.body.map(renderBlock).join("")}</div></article>
+      <article class="article"><div class="cover art">${KB.cover(a)}</div><div class="body"><div class="meta"><span class="tag">${a.cat}</span><span>${a.min}분 읽기</span></div><h1>${e(a.title)}</h1><p style="color:var(--mute)">${e(a.sub)}</p>${a.body.map(renderBlock).join("")}</div></article>
       <section class="sec">${secHead("이어서 읽기")}<div class="mag-grid">${rel.map((x) => articleCard(x)).join("")}</div></section>${footer()}</div>` };
   }
   function style(q) {
