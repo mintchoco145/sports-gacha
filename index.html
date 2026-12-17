@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘의 운동 뽑기</title>
+<meta name="description" content="오늘은 무슨 운동? 도트 캡슐 뽑기로 정해 보세요!">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<style>
+  :root { --bg:#1d1b2e; --panel:#2b2845; --ink:#f4f1ff; --muted:#9a96b8; --line:#0f0e1a;
+          --common:#8d99ae; --rare:#2a9df4; --epic:#b36bff; --legend:#ffb703; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; }
+  body { min-height:100vh; background:var(--bg); color:var(--ink);
+         font-family:"Galmuri11","DotGothic16","Malgun Gothic",monospace; display:flex; flex-direction:column; align-items:center;
+         padding:18px 14px 40px; background-image:radial-gradient(#2a2745 1px, transparent 1px); background-size:16px 16px; }
+  canvas { image-rendering:pixelated; image-rendering:crisp-edges; }
+  h1 { margin:4px 0 2px; font-size:1.5rem; text-align:center; text-shadow:3px 3px 0 #000; }
+  .sub { color:var(--muted); margin:0 0 12px; font-size:.9rem; text-align:center; }
+  .stage { width:100%; max-width:420px; background:var(--panel); border:4px solid var(--line); box-shadow:0 0 0 4px #4b4780, 6px 6px 0 6px #000;
+           padding:16px 12px 18px; display:flex; flex-direction:column; align-items:center; }
+  #machine { width:224px; height:280px; }
+  .shake { animation:shake .12s steps(2) infinite; }
+  @keyframes shake { 0%{transform:translate(-3px,0)} 100%{transform:translate(3px,2px)} }
+  .btn { font-family:inherit; font-size:1.2rem; padding:14px 28px; margin-top:12px; color:#fff; background:#e63946; cursor:pointer;
+         border:4px solid var(--line); box-shadow:inset -4px -4px 0 #a4202c, inset 4px 4px 0 #ff7b86, 4px 4px 0 #000; }
+  .btn:active:not(:disabled) { transform:translate(3px,3px); box-shadow:inset -4px -4px 0 #a4202c, inset 4px 4px 0 #ff7b86, 1px 1px 0 #000; }
+  .btn:disabled { filter:grayscale(.7); cursor:wait; }
+  .stats { display:flex; gap:16px; margin-top:12px; color:var(--muted); font-size:.85rem; }
+  .stats b { color:var(--ink); }
+
+  .dex { width:100%; max-width:420px; margin-top:22px; }
+  .dex h2 { font-size:1.05rem; margin:0 0 8px; display:flex; justify-content:space-between; align-items:baseline; }
+  .dex h2 small { color:var(--muted); font-size:.8rem; font-weight:normal; }
+  .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .slot { background:var(--panel); border:3px solid var(--line); padding:4px 2px 6px; text-align:center; font-size:.68rem; position:relative; }
+  .slot canvas { width:100%; height:auto; display:block; }
+  .slot.locked canvas { filter:brightness(0) opacity(.45); }
+  .slot .n { margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .slot .cnt { position:absolute; top:2px; right:3px; font-size:.62rem; background:#000; padding:0 4px; }
+  .slot.r-common { border-color:#5a6275; } .slot.r-rare { border-color:#1f6fae; }
+  .slot.r-epic { border-color:#7a42c4; } .slot.r-legend { border-color:#c98a00; }
+  .link { background:none; border:0; color:var(--muted); font-family:inherit; text-decoration:underline; cursor:pointer; margin-top:14px; }
+
+  /* 결과 카드 */
+  .overlay { position:fixed; inset:0; background:rgba(8,7,20,.82); display:none; align-items:center; justify-content:center; z-index:10; padding:16px; }
+  .overlay.on { display:flex; }
+  .flash { position:fixed; inset:0; background:#fff; opacity:0; pointer-events:none; z-index:11; }
+  .flash.go { animation:flash .5s ease-out; }
+  @keyframes flash { 0%{opacity:1} 100%{opacity:0} }
+  .card { width:100%; max-width:340px; background:var(--panel); border:5px solid var(--rc,#888); padding:16px 14px 18px; text-align:center;
+          box-shadow:0 0 0 4px #000, 0 0 28px var(--rc,#888); animation:pop .35s steps(6); }
+  @keyframes pop { 0%{transform:scale(.3)} 100%{transform:scale(1)} }
+  .card.legend { animation:pop .35s steps(6), glow 1s steps(2) infinite alternate; }
+  @keyframes glow { 0%{box-shadow:0 0 0 4px #000,0 0 18px #ffb703} 100%{box-shadow:0 0 0 4px #000,0 0 46px #ff5d8f} }
+  .rar { display:inline-block; background:var(--rc); color:#111; font-size:.8rem; padding:2px 10px; margin-bottom:8px; font-weight:bold; }
+  #art { width:240px; height:240px; max-width:100%; border:4px solid var(--line); background:#000; }
+  .card h3 { margin:12px 0 4px; font-size:1.5rem; }
+  .card p { margin:0; color:var(--muted); font-size:.9rem; line-height:1.5; }
+  .card .new { color:#ffd23f; font-weight:bold; margin-top:6px; min-height:1.2em; font-size:.85rem; }
+  .card .btn { font-size:1rem; padding:10px 22px; background:#2a9d8f; box-shadow:inset -4px -4px 0 #1b6b61, inset 4px 4px 0 #5fd1c3, 4px 4px 0 #000; }
+  #fx { position:fixed; inset:0; pointer-events:none; z-index:12; }
+  .mute { position:fixed; top:10px; right:10px; background:var(--panel); color:var(--ink); border:3px solid var(--line); font-family:inherit; padding:4px 8px; cursor:pointer; z-index:5; }
+</style>
+</head>
+<body>
+<button class="mute" id="mute" aria-label="소리 켜기/끄기">🔊</button>
+<h1>🏃 오늘의 운동 뽑기</h1>
+<p class="sub">손잡이 대신 버튼을 눌러 오늘의 운동을 뽑아요!</p>
+
+<div class="stage">
+  <canvas id="machine" width="32" height="40"></canvas>
+  <button class="btn" id="pull">뽑기!</button>
+  <div class="stats"><span>총 <b id="total">0</b>회</span><span>도감 <b id="got">0</b>/<b id="all">0</b></span></div>
+</div>
+
+<section class="dex">
+  <h2>운동 도감 <small>모두 모아보세요</small></h2>
+  <div class="grid" id="grid"></div>
+  <button class="link" id="reset">기록 초기화</button>
+</section>
+
+<div class="overlay" id="ov">
+  <div class="card" id="card">
+    <div class="rar" id="rar"></div><br>
+    <canvas id="art" width="24" height="24"></canvas>
+    <h3 id="nm"></h3>
+    <p id="ds"></p>
+    <div class="new" id="nw"></div>
+    <button class="btn" id="ok">좋아, 하러 가자!</button>
+  </div>
+</div>
+<div class="flash" id="flash"></div>
+<canvas id="fx"></canvas>
+
+<script>
+/* ============ 도트 그리기 도구 (24x24 그리드) ============ */
+const C = { skin:'#f2b988', hair:'#4a2e1b', dark:'#2b2433', red:'#e63946', blue:'#2a6fdb', white:'#ffffff', yel:'#ffd23f',
+            grn:'#3fa34d', org:'#f77f00', gry:'#9aa0a6', brn:'#8b5a2b', lb:'#8ecae6', pur:'#7b4bb7', pink:'#ff8fab', sand:'#c9a66b' };
+function pen(ctx){
+  const R=(c,x,y,w,h)=>{ ctx.fillStyle=c; ctx.fillRect(x,y,w,h); };
+  const P=(c,x,y)=>R(c,x,y,1,1);
+  const disc=(c,cx,cy,r)=>{ for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++) if(x*x+y*y<=r*r+r*.6) P(c,cx+x,cy+y); };
+  const ring=(c,cx,cy,r)=>{ for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){ const d=x*x+y*y; if(d<=r*r+r*.6 && d>(r-1.3)*(r-1.3)) P(c,cx+x,cy+y); } };
+  const line=(c,x0,y0,x1,y1)=>{ const dx=Math.abs(x1-x0),dy=-Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1; let e=dx+dy;
+    for(;;){ P(c,x0,y0); if(x0===x1&&y0===y1)break; const e2=2*e; if(e2>=dy){e+=dy;x0+=sx;} if(e2<=dx){e+=dx;y0+=sy;} } };
+  return {R,P,disc,ring,line};
+}
+const head=(g,x,y,hair=C.hair)=>{ g.R(hair,x,y,6,2); g.R(C.skin,x,y+2,6,4); g.P(hair,x,y+2); g.P(hair,x+5,y+2);
+  g.P(C.dark,x+1,y+3); g.P(C.dark,x+4,y+3); g.R('#d9846a',x+2,y+5,2,1); };
+const ground=(g,a,b)=>{ g.R(a,0,21,24,3); g.R(b,0,21,24,1); };
+const shoe=(g,x,y)=>{ g.R(C.white,x,y,3,2); g.R(C.dark,x,y+1,3,1); };
+
+/* ============ 종목 12종 (도트 스프라이트) ============ */
+const SPORTS = [
+ { id:'run', name:'런닝', rar:'common', bg:'#bfe3ff', desc:'가볍게 30분 조깅! 코로 2번, 입으로 2번 숨쉬며 달려요.',
+   draw(g){ ground(g,C.sand,C.brn);
+     g.R('#e9f6ff',2,3,6,2); g.R('#e9f6ff',4,2,4,1);
+     g.R('#fff',0,8,4,1); g.R('#fff',0,11,5,1); g.R('#fff',1,14,4,1);
+     head(g,11,3); g.R(C.red,11,5,6,1);
+     g.R(C.red,10,9,6,6); g.R(C.white,12,10,2,1);
+     g.R(C.skin,7,10,3,2); g.R(C.skin,5,12,2,2);
+     g.R(C.skin,16,10,3,2); g.R(C.skin,18,8,2,2);
+     g.R(C.blue,10,15,6,2);
+     g.R(C.skin,15,17,3,2); g.R(C.skin,17,19,2,1); shoe(g,17,19);
+     g.R(C.skin,9,17,2,2); g.R(C.skin,6,18,3,2); shoe(g,3,18); } },
+ { id:'rope', name:'줄넘기', rar:'common', bg:'#ffd6e0', desc:'1분 점프, 30초 휴식! 3세트만 해도 땀 뻘뻘이에요.',
+   draw(g){ ground(g,'#e8a0b4','#b96a85');
+     g.ring(C.brn,12,11,10); g.R('#ffd6e0',0,18,24,3); g.ring(C.brn,12,11,10);
+     head(g,9,3); g.R(C.pink,8,3,8,1);
+     g.R(C.yel,9,9,6,5); g.R(C.skin,6,10,3,2); g.R(C.skin,15,10,3,2);
+     g.R(C.dark,5,11,2,2); g.R(C.dark,17,11,2,2);
+     g.R(C.blue,9,14,6,2); g.R(C.skin,9,16,2,2); g.R(C.skin,13,16,2,2); shoe(g,8,18); shoe(g,13,18);
+     g.R('#b96a85',8,20,8,1); } },
+ { id:'yoga', name:'요가', rar:'common', bg:'#d8f3dc', desc:'매트 위에서 15분 스트레칭. 호흡에 집중하면 마음도 편안~',
+   draw(g){ g.R('#2a9d8f',2,19,20,2); g.R('#1b6b61',2,21,20,1);
+     g.P(C.yel,3,4); g.P(C.yel,20,6); g.P(C.yel,4,10); g.P(C.yel,19,12); g.R(C.yel,12,0,1,1);
+     head(g,9,4,C.hair); g.R(C.hair,8,6,1,3); g.R(C.hair,15,6,1,3);
+     g.R(C.pink,9,10,6,5); g.R(C.skin,7,11,2,4); g.R(C.skin,15,11,2,4);
+     g.R(C.pur,5,15,14,3); g.R(C.pur,8,13,8,2);
+     g.R(C.skin,8,17,3,2); g.R(C.skin,13,17,3,2); } },
+ { id:'bike', name:'자전거', rar:'common', bg:'#cdeac0', desc:'강변을 따라 1시간 라이딩! 바람이 시원해요.',
+   draw(g){ ground(g,'#7fb069','#4f8a3c');
+     g.ring(C.dark,5,16,4); g.ring(C.dark,19,16,4); g.P(C.dark,5,16); g.P(C.dark,19,16);
+     g.line(C.red,5,16,10,16); g.line(C.red,10,16,8,11); g.line(C.red,8,11,16,11); g.line(C.red,16,11,19,16); g.line(C.red,10,16,16,11);
+     g.R(C.dark,7,10,3,1); g.R(C.dark,17,9,3,1); g.line(C.dark,17,9,16,11);
+     head(g,9,1); g.R(C.red,9,1,6,2); g.R(C.white,10,1,2,1);
+     g.R(C.blue,8,7,6,5); g.R(C.skin,14,8,4,2);
+     g.R(C.dark,8,12,4,2); g.R(C.skin,11,13,2,3); shoe(g,11,16); } },
+ { id:'tennis', name:'테니스', rar:'rare', bg:'#d4f0a8', desc:'코트에서 랠리 30분! 서브 연습도 잊지 마세요.',
+   draw(g){ g.R('#7cb342',0,15,24,9); g.R(C.white,0,15,24,1); g.R(C.white,0,21,24,1);
+     g.R(C.white,11,15,1,9);
+     head(g,5,4); g.R(C.red,5,5,6,1);
+     g.R(C.white,4,10,6,6); g.R(C.skin,2,11,2,3); g.R(C.skin,10,11,5,2);
+     g.R(C.dark,4,16,6,3); g.R(C.skin,5,19,2,2); g.R(C.skin,8,19,2,2); shoe(g,4,20); shoe(g,8,20);
+     g.R(C.brn,15,10,1,3);
+     g.R(C.blue,14,2,6,1); g.R(C.blue,14,9,6,1); g.R(C.blue,13,3,1,6); g.R(C.blue,20,3,1,6);
+     g.R('#e8f4ff',14,3,6,6); for(let i=14;i<20;i+=2) g.R('#b9d9f5',i,3,1,6);
+     g.R(C.yel,2,5,3,3); g.P('#fff59d',2,5); } },
+ { id:'swim', name:'수영', rar:'rare', bg:'#cfefff', desc:'자유형 500m 도전! 전신운동으로 칼로리 불태워요.',
+   draw(g){ g.R('#3a86d6',0,11,24,13); g.R('#2a6fdb',0,17,24,7);
+     for(let x=0;x<24;x+=4){ g.R('#9bd0ff',x,11,2,1); g.R('#5aa0e8',x+2,15,2,1); g.R('#4a90de',x,19,2,1); }
+     g.R(C.red,5,6,7,3); g.R(C.skin,5,9,7,3); g.R(C.dark,5,10,7,1); g.R('#bfe9ff',6,10,2,1); g.R('#bfe9ff',9,10,2,1);
+     g.R(C.skin,13,8,6,2); g.R(C.skin,18,5,2,4); g.R(C.skin,19,4,2,2);
+     g.R(C.white,17,10,1,1); g.R(C.white,21,9,1,1); g.R(C.white,20,11,2,1); g.R(C.white,2,9,1,1); g.R(C.white,3,12,2,1);
+     g.R(C.skin,2,13,3,1); g.R(C.skin,0,14,3,1); } },
+ { id:'soccer', name:'축구', rar:'rare', bg:'#c8f0c0', desc:'친구들과 풋살 한 판! 패스하고 달리고 슛~!',
+   draw(g){ g.R('#4caf50',0,15,24,9); g.R(C.white,0,15,24,1);
+     head(g,7,2); g.R(C.grn,6,8,8,7); g.R(C.white,9,9,2,1); g.R(C.skin,3,9,3,2); g.R(C.skin,14,9,3,2);
+     g.R(C.white,6,15,8,2);
+     g.R(C.skin,6,17,2,3); g.R(C.green||C.grn,6,19,2,1); g.R(C.dark,5,20,4,1);
+     g.R(C.skin,11,17,4,2); g.R(C.skin,14,18,3,2); g.R(C.dark,16,18,3,2);
+     g.disc(C.white,20,19,2); g.P(C.dark,20,19); g.P(C.dark,19,18); g.P(C.dark,21,20); } },
+ { id:'basket', name:'농구', rar:'rare', bg:'#ffe5c0', desc:'슛 연습 50개! 자유투 성공률을 올려 보세요.',
+   draw(g){ ground(g,'#d99a5b','#a06a30');
+     g.R(C.white,19,1,4,7); g.R(C.red,20,4,3,1); g.R(C.red,19,8,4,1); g.R(C.white,20,9,2,1); g.R(C.white,19,10,1,1); g.R(C.white,22,10,1,1);
+     head(g,6,5); g.R(C.org,5,11,8,5); g.R(C.white,8,12,2,1);
+     g.R(C.skin,12,6,2,5); g.R(C.skin,13,5,2,2);
+     g.R(C.skin,3,12,2,2); g.R(C.dark,5,16,8,2);
+     g.R(C.skin,5,18,2,2); g.R(C.skin,10,18,2,2); shoe(g,4,19); shoe(g,10,19);
+     g.disc(C.org,15,2,2); g.line(C.dark,13,2,17,2); g.line(C.dark,15,0,15,4); } },
+ { id:'fight', name:'격투기', rar:'epic', bg:'#ffd0c0', desc:'샌드백 3라운드! 잽-잽-원투, 스트레스 한방에 날려요.',
+   draw(g){ ground(g,'#b0b0b8','#6c6c78');
+     head(g,9,2); g.R(C.dark,9,2,6,1);
+     g.R(C.blue,8,8,8,7); g.R(C.skin,6,9,2,3); g.R(C.skin,16,9,2,3);
+     g.R(C.red,3,6,5,5); g.R(C.white,3,9,5,1); g.R(C.red,17,5,5,5); g.R(C.white,17,8,5,1);
+     g.R(C.dark,8,15,8,3); g.R(C.yel,8,15,8,1);
+     g.R(C.skin,9,18,2,2); g.R(C.skin,13,18,2,2); g.R(C.dark,8,20,4,1); g.R(C.dark,12,20,4,1);
+     g.R(C.yel,22,3,1,3); g.R(C.yel,21,4,3,1); g.R(C.org,0,6,1,2); g.R(C.yel,1,3,1,2); } },
+ { id:'climb', name:'클라이밍', rar:'epic', bg:'#6d6875', desc:'실내 암벽에 도전! 오늘의 루트를 완등해 봐요.',
+   draw(g){ const h=[[2,3,C.red],[19,2,C.yel],[3,12,C.grn],[20,9,C.blue],[4,19,C.org],[18,17,C.pink],[11,1,C.yel]];
+     for(const [x,y,c] of h) g.R(c,x,y,3,2);
+     for(let x=0;x<24;x+=6) for(let y=1;y<24;y+=6) g.P('#7d7788',x,y);
+     g.R(C.white,17,0,1,6);
+     head(g,9,6); g.R(C.red,9,6,6,2);
+     g.R(C.skin,7,2,2,5); g.R(C.skin,15,2,2,5); g.R(C.skin,7,1,2,2); g.R(C.skin,15,1,2,2);
+     g.R(C.org,8,12,8,5); g.R(C.dark,8,17,8,2);
+     g.R(C.skin,7,19,3,2); g.R(C.skin,14,16,3,2); g.R(C.skin,16,14,2,3); g.R(C.dark,7,21,3,2); g.R(C.dark,15,18,3,1); } },
+ { id:'tri', name:'철인 3종', rar:'legend', bg:'#3b1d6b', desc:'수영 + 자전거 + 달리기 올킬! 오늘은 전설의 하루를 보내세요 🏆',
+   draw(g){ for(const [x,y] of [[3,3],[20,2],[5,15],[19,14],[12,1],[2,9],[21,9]]){ g.R(C.yel,x,y,1,1); g.R('#fff59d',x-1,y,3,1); g.R('#fff59d',x,y-1,1,3); }
+     g.R('#ffb703',7,3,10,8); g.R('#ffd23f',7,3,4,8); g.R('#c98a00',15,3,2,8); g.R('#ffb703',8,11,8,2);
+     g.R('#ffb703',4,4,3,1); g.R('#ffb703',4,4,1,4); g.R('#ffb703',4,7,3,1);
+     g.R('#ffb703',17,4,3,1); g.R('#ffb703',19,4,1,4); g.R('#ffb703',17,7,3,1);
+     g.R(C.white,11,5,2,1); g.R(C.white,10,6,4,2); g.R(C.white,11,8,2,1); g.R(C.white,11,5,2,5);
+     g.R('#c98a00',11,13,2,4); g.R('#8b5a2b',7,17,10,3); g.R('#ffd23f',9,18,6,1);
+     g.R(C.red,3,18,3,3); g.R(C.blue,18,18,3,3); g.R(C.grn,10,21,4,2); } },
+];
+const RARITY = { common:{label:'일반', color:'#8d99ae', w:55}, rare:{label:'레어', color:'#2a9df4', w:28},
+                 epic:{label:'에픽', color:'#b36bff', w:14}, legend:{label:'전설', color:'#ffb703', w:3} };
+
+function paintSprite(cv, s){ const x=cv.getContext('2d'); x.clearRect(0,0,24,24); x.fillStyle=s.bg; x.fillRect(0,0,24,24); s.draw(pen(x)); }
+
+/* ============ 저장 ============ */
+const KEY='sport-gacha-v1';
+let save; try{ save=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ save=null; }
+save = save && save.owned ? save : { total:0, owned:{} };
+const persist=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(save)); }catch(e){} };
+const $=id=>document.getElementById(id);
+
+/* ============ 소리 (8bit) ============ */
+let ac, muted=false;
+function beep(f,d,t='square',v=.06,when=0){ if(muted) return; try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  const o=ac.createOscillator(), g=ac.createGain(); o.type=t; o.frequency.value=f; g.gain.value=v; o.connect(g); g.connect(ac.destination);
+  const s=ac.currentTime+when; o.start(s); g.gain.setValueAtTime(v,s); g.gain.exponentialRampToValueAtTime(.0001,s+d); o.stop(s+d+.02); }catch(e){} }
+const sfx={ spin:()=>{ for(let i=0;i<10;i++) beep(180+(i%2)*60,.08,'square',.05,i*.12); },
+  drop:()=>{ beep(500,.1,'triangle',.09); beep(300,.15,'triangle',.09,.1); },
+  open:{ common:()=>[523,659].forEach((f,i)=>beep(f,.15,'square',.07,i*.1)),
+         rare:()=>[523,659,784].forEach((f,i)=>beep(f,.15,'square',.07,i*.1)),
+         epic:()=>[523,659,784,988].forEach((f,i)=>beep(f,.18,'square',.07,i*.1)),
+         legend:()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>beep(f,.2,'square',.08,i*.1)) } };
+$('mute').onclick=()=>{ muted=!muted; $('mute').textContent=muted?'🔇':'🔊'; };
+
+/* ============ 캡슐 머신 (32x40 도트) ============ */
+const mc=$('machine'), mx=mc.getContext('2d'), mg=pen(mx);
+const capColors=['#e63946','#ffd23f','#2a9df4','#3fa34d','#ff8fab','#b36bff','#f77f00','#4dd0c8'];
+const caps=capColors.map((c,i)=>({c,x:8+(i%4)*4.5,y:15+Math.floor(i/4)*4,vx:0,vy:0}));
+let spinning=false, crank=0, slotCap=null;
+function drawCap(g,x,y,c){ x=Math.round(x); y=Math.round(y); g.R(C.dark,x-1,y-1,5,5); g.R(c,x,y,3,2); g.R(C.white,x,y+2,3,1); }
+function drawMachine(){
+  mx.clearRect(0,0,32,40);
+  // 유리 돔
+  mg.disc('#dff3ff',16,12,11); mg.ring(C.dark,16,12,11);
+  mg.R('#fff',9,5,2,1); mg.R('#fff',8,6,1,2);
+  for(const c of caps){
+    if(spinning){ c.vx+=(Math.random()-.5)*1.6; c.vy+=(Math.random()-.5)*1.6-.2; c.vx*=.9; c.vy*=.9; c.x+=c.vx; c.y+=c.vy; }
+    else { c.vx=c.vy=0; c.y+=(Math.random()<.02?(Math.random()<.5?-1:1):0); }
+    const dx=c.x+1-16, dy=c.y+1-13, d=Math.hypot(dx,dy); if(d>8){ c.x=16+dx/d*8-1; c.y=13+dy/d*8-1; }
+    if(c.y<8 && !spinning) c.y=8; if(c.y>20) c.y=20;
+    drawCap(mg,c.x-1,c.y-1,c.c);
+  }
+  mg.ring(C.dark,16,12,11);
+  // 본체
+  mg.R(C.dark,3,22,26,2); mg.R(C.red,4,24,24,13); mg.R('#ff7b86',4,24,24,1); mg.R('#a4202c',4,36,24,1);
+  mg.R(C.dark,3,24,1,14); mg.R(C.dark,28,24,1,14); mg.R(C.dark,3,37,26,3);
+  mg.R(C.yel,6,26,6,1); mg.R(C.yel,6,28,6,1);
+  // 손잡이
+  const a=crank, cx=11, cy=32;
+  mg.disc(C.dark,cx,cy,4); mg.disc('#bdbdbd',cx,cy,3);
+  mg.line(C.dark,cx,cy,Math.round(cx+Math.cos(a)*3),Math.round(cy+Math.sin(a)*3)); mg.P(C.yel,Math.round(cx+Math.cos(a)*3),Math.round(cy+Math.sin(a)*3));
+  // 배출구
+  mg.R(C.dark,16,29,10,8); mg.R('#0a0912',17,30,8,6);
+  if(slotCap) drawCap(mg,19,31,slotCap);
+}
+let raf; (function loop(){ if(spinning) crank+=.4; drawMachine(); raf=requestAnimationFrame(loop); })();
+
+/* ============ 뽑기 ============ */
+function roll(){ const bag=[]; let tot=0;
+  for(const s of SPORTS) bag.push([s,RARITY[s.rar].w/SPORTS.filter(x=>x.rar===s.rar).length]);
+  for(const [,w] of bag) tot+=w; let r=Math.random()*tot; for(const [s,w] of bag){ if((r-=w)<0) return s; } return SPORTS[0]; }
+
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+$('pull').onclick=async()=>{
+  if(spinning) return; const b=$('pull'); b.disabled=true; spinning=true; slotCap=null; sfx.spin();
+  $('machine').classList.add('shake'); await wait(1300);
+  spinning=false; $('machine').classList.remove('shake');
+  const s=roll(); slotCap=RARITY[s.rar].color; sfx.drop(); await wait(700);
+  $('flash').classList.remove('go'); void $('flash').offsetWidth; $('flash').classList.add('go');
+  reveal(s); b.disabled=false; slotCap=null;
+};
+
+function reveal(s){
+  const r=RARITY[s.rar]; const isNew=!save.owned[s.id];
+  save.total++; save.owned[s.id]=(save.owned[s.id]||0)+1; persist(); renderStats(); renderDex();
+  const card=$('card'); card.className='card '+s.rar; card.style.setProperty('--rc',r.color);
+  $('rar').textContent='★ '+r.label; paintSprite($('art'),s);
+  $('nm').textContent='오늘은 '+s.name+'!'; $('ds').textContent=s.desc;
+  $('nw').textContent=isNew?'✨ NEW! 도감에 등록됐어요':'보유 '+save.owned[s.id]+'개';
+  $('ov').classList.add('on'); sfx.open[s.rar]();
+  if(s.rar==='legend'||s.rar==='epic') confetti(s.rar==='legend'?160:70, r.color);
+  logPull(s);
+}
+$('ok').onclick=()=>$('ov').classList.remove('on');
+$('ov').onclick=e=>{ if(e.target.id==='ov') $('ov').classList.remove('on'); };
+
+/* ============ 도감 ============ */
+function renderStats(){ $('total').textContent=save.total; $('got').textContent=Object.keys(save.owned).length; $('all').textContent=SPORTS.length; }
+function renderDex(){ const g=$('grid'); g.innerHTML='';
+  for(const s of SPORTS){ const n=save.owned[s.id]||0; const d=document.createElement('div'); d.className='slot r-'+s.rar+(n?'':' locked');
+    const cv=document.createElement('canvas'); cv.width=24; cv.height=24; paintSprite(cv,s);
+    const nm=document.createElement('div'); nm.className='n'; nm.textContent=n?s.name:'???';
+    d.append(cv,nm); if(n>1){ const c=document.createElement('span'); c.className='cnt'; c.textContent='×'+n; d.append(c); }
+    g.append(d); } }
+$('reset').onclick=()=>{ if(confirm('도감 기록을 모두 지울까요?')){ save={total:0,owned:{}}; persist(); renderStats(); renderDex(); } };
+
+/* ============ 도트 색종이 ============ */
+const fx=$('fx'), fc=fx.getContext('2d'); let parts=[], fxOn=false;
+function sizeFx(){ fx.width=innerWidth; fx.height=innerHeight; } addEventListener('resize',sizeFx); sizeFx();
+function confetti(n,color){ const cols=[color,'#ffd23f','#ff8fab','#4dd0c8','#fff'];
+  for(let i=0;i<n;i++) parts.push({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*14,vy:-Math.random()*13-3,s:6+Math.floor(Math.random()*3)*3,c:cols[i%cols.length],l:70+Math.random()*40});
+  if(!fxOn){ fxOn=true; tick(); } }
+function tick(){ fc.clearRect(0,0,fx.width,fx.height);
+  parts=parts.filter(p=>p.l-->0); for(const p of parts){ p.vy+=.45; p.x+=p.vx; p.y+=p.vy; fc.fillStyle=p.c; fc.fillRect(Math.round(p.x),Math.round(p.y),p.s,p.s); }
+  if(parts.length) requestAnimationFrame(tick); else { fxOn=false; fc.clearRect(0,0,fx.width,fx.height); } }
+
+/* ============ (선택) Supabase 연동 — config.js 가 있을 때만 동작 ============ */
+function logPull(s){ try{ const cfg=window.SUPABASE_CONFIG; if(!cfg||!cfg.url||!cfg.anonKey) return;
+  fetch(cfg.url+'/rest/v1/pulls',{ method:'POST', headers:{ apikey:cfg.anonKey, Authorization:'Bearer '+cfg.anonKey, 'Content-Type':'application/json', Prefer:'return=minimal' },
+    body:JSON.stringify({ sport_id:s.id, rarity:s.rar }) }).catch(()=>{}); }catch(e){} }
+
+renderStats(); renderDex();
+</script>
+<script src="config.js" onerror="void 0"></script>
+</body>
+</html>

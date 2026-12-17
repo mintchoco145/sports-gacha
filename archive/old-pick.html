@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘 뭐 하지? 뽑기</title>
+<style>
+  :root { --bg:#fff8ee; --card:#fff; --ink:#2b2433; --accent:#ff6b4a; --accent2:#ffb703; --muted:#8a8294; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; font-family:"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+         background:var(--bg); color:var(--ink); display:flex; flex-direction:column; align-items:center; padding:20px 16px 40px; }
+  h1 { font-size:1.4rem; margin:8px 0 16px; }
+  .tabs { display:flex; gap:8px; width:100%; max-width:480px; }
+  .tab { flex:1; padding:12px 4px; border:2px solid var(--ink); background:var(--card); border-radius:14px;
+         font-size:1rem; font-weight:700; cursor:pointer; font-family:inherit; color:var(--ink); }
+  .tab.on { background:var(--ink); color:#fff; }
+  .card { width:100%; max-width:480px; background:var(--card); border-radius:24px; padding:24px 20px; margin-top:16px;
+          box-shadow:0 8px 24px rgba(43,36,51,.12); text-align:center; }
+  .result { min-height:170px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; }
+  .emoji { font-size:4.5rem; line-height:1; }
+  .word { font-size:clamp(2rem,10vw,3rem); font-weight:800; word-break:keep-all; }
+  .hint { color:var(--muted); }
+  .pop { animation:pop .35s ease; }
+  @keyframes pop { 0%{transform:scale(.6);opacity:0} 70%{transform:scale(1.08)} 100%{transform:scale(1);opacity:1} }
+  .go { margin-top:18px; width:100%; padding:18px; font-size:1.3rem; font-weight:800; border:0; border-radius:18px;
+        background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#fff; cursor:pointer; font-family:inherit; }
+  .go:active { transform:scale(.98); }
+  details { width:100%; max-width:480px; margin-top:16px; background:var(--card); border-radius:18px; padding:14px 18px; }
+  summary { cursor:pointer; font-weight:700; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+  .chip { background:#f3ecff; border-radius:999px; padding:6px 12px; font-size:.95rem; }
+  .chip button { border:0; background:none; cursor:pointer; margin-left:4px; color:var(--muted); font-size:1rem; }
+  .add { display:flex; gap:8px; }
+  .add input { flex:1; padding:10px 12px; font-size:1rem; border:2px solid #ddd; border-radius:12px; font-family:inherit; min-width:0; }
+  .add button, .reset { padding:10px 16px; border:0; border-radius:12px; background:var(--ink); color:#fff; font-weight:700; cursor:pointer; font-family:inherit; }
+  .reset { background:none; color:var(--muted); text-decoration:underline; padding:10px 0 0; display:block; }
+</style>
+</head>
+<body>
+<h1>🎲 오늘의 선택</h1>
+<div class="tabs" id="tabs"></div>
+<div class="card">
+  <div class="result" id="result"><div class="hint">버튼을 눌러 보세요!</div></div>
+  <button class="go" id="go">뽑기!</button>
+</div>
+<details>
+  <summary>후보 편집하기</summary>
+  <div class="chips" id="chips"></div>
+  <form class="add" id="form"><input id="inp" placeholder="후보 추가" maxlength="30"><button>추가</button></form>
+  <button class="reset" id="reset" type="button">기본값으로 되돌리기</button>
+</details>
+
+<script>
+const DEFAULTS = {
+  food: { title:"오늘 뭐 먹지?", icon:"🍽️", list:["김치찌개","떡볶이","치킨","비빔밥","라면","삼겹살","파스타","햄버거","초밥","짜장면","샌드위치","국밥"] },
+  todo: { title:"오늘 뭐 하지?", icon:"🎯", list:["산책하기","영화 보기","낮잠 자기","책 읽기","친구에게 연락","방 청소","그림 그리기","운동하기","새 요리 도전","카페 가기"] },
+  draw: { title:"제비뽑기", icon:"🎫", list:["1번","2번","3번","4번","5번","당첨!"] }
+};
+const KEY = "pick-site-v1";
+let data;
+try { data = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e) { data = null; }
+data = data || JSON.parse(JSON.stringify(DEFAULTS));
+let mode = "food", last = null;
+const $ = id => document.getElementById(id);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch(e) {} };
+
+function renderTabs(){
+  $("tabs").innerHTML = "";
+  for (const k in DEFAULTS){
+    const b = document.createElement("button");
+    b.className = "tab" + (k===mode ? " on":"");
+    b.textContent = DEFAULTS[k].icon + " " + DEFAULTS[k].title.replace("오늘 ","");
+    b.onclick = () => { mode = k; last = null; renderAll(); };
+    $("tabs").appendChild(b);
+  }
+}
+function renderChips(){
+  $("chips").innerHTML = "";
+  data[mode].list.forEach((t,i) => {
+    const c = document.createElement("span"); c.className = "chip"; c.textContent = t;
+    const x = document.createElement("button"); x.textContent = "✕"; x.setAttribute("aria-label", t+" 삭제");
+    x.onclick = () => { data[mode].list.splice(i,1); save(); renderChips(); };
+    c.appendChild(x); $("chips").appendChild(c);
+  });
+}
+function renderAll(){
+  renderTabs(); renderChips();
+  $("result").innerHTML = '<div class="hint">버튼을 눌러 보세요!</div>';
+  $("go").textContent = DEFAULTS[mode].title.replace("?","") + " 뽑기!";
+}
+$("go").onclick = () => {
+  const list = data[mode].list;
+  if (!list.length){ $("result").innerHTML = '<div class="hint">후보를 먼저 추가해 주세요</div>'; return; }
+  let pick;
+  do { pick = list[Math.floor(Math.random()*list.length)]; } while (list.length>1 && pick===last);
+  last = pick;
+  $("result").innerHTML = "";
+  const e = document.createElement("div"); e.className = "emoji pop"; e.textContent = DEFAULTS[mode].icon;
+  const w = document.createElement("div"); w.className = "word pop"; w.textContent = pick;
+  $("result").append(e, w);
+  $("go").textContent = "다시 뽑기!";
+};
+$("form").onsubmit = ev => {
+  ev.preventDefault();
+  const v = $("inp").value.trim();
+  if (v && !data[mode].list.includes(v)){ data[mode].list.push(v); save(); renderChips(); }
+  $("inp").value = "";
+};
+$("reset").onclick = () => { data[mode].list = [...DEFAULTS[mode].list]; save(); renderChips(); };
+renderAll();
+</script>
+</body>
+</html>
