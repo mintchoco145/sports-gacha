@@ -11,8 +11,12 @@ body{margin:0;font-family:"Pretendard","Malgun Gothic",system-ui,sans-serif;colo
 header.top{padding:18px 28px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 header.top h1{margin:0;font-size:18px;letter-spacing:.08em}
 header.top h1 small{display:block;font-size:12px;letter-spacing:0;color:var(--mute);font-weight:400;margin-top:2px}
-.btns button{font:inherit;font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;margin-left:6px}
+.btns{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.btns button{font:inherit;font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}
 .btns button.primary{background:var(--rose);color:#fff;border-color:var(--rose)}
+.seg{display:inline-flex;border:1px solid var(--rose);border-radius:999px;overflow:hidden;margin-right:6px}
+.btns .seg button{border:0;border-radius:0;padding:8px 16px;color:var(--rose)}
+.btns .seg button.on{background:var(--rose);color:#fff}
 .wrap{display:grid;grid-template-columns:minmax(340px,460px) 1fr;gap:24px;padding:24px 28px;max-width:1400px;margin:auto}
 @media(max-width:900px){.wrap{grid-template-columns:1fr}}
 .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
@@ -31,6 +35,9 @@ input:focus,textarea:focus{outline:2px solid var(--rose-soft);border-color:var(-
 .item .del{position:absolute;top:6px;right:8px;border:0;background:none;color:var(--mute);cursor:pointer;font-size:16px}
 .addbtn{font:inherit;font-size:13px;border:1px dashed var(--rose);color:var(--rose);background:none;border-radius:8px;padding:7px 12px;cursor:pointer;width:100%}
 .tip{background:var(--rose-soft);border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.55;margin-bottom:8px}
+.tips-en ul{margin:0 0 10px;padding-left:18px;font-size:12.5px;line-height:1.65}
+.tips-en .verbs span{display:inline-block;font-size:12px;background:#f1ecee;border-radius:4px;padding:2px 8px;margin:0 4px 4px 0;font-family:Arial,sans-serif}
+.tips-en .copy{font:inherit;font-size:13px;width:100%;padding:8px;border:1px solid var(--rose);color:var(--rose);background:#fff;border-radius:8px;cursor:pointer;margin-top:6px}
 
 /* 공고 분석 */
 .az textarea{min-height:110px}
@@ -50,6 +57,7 @@ input:focus,textarea:focus{outline:2px solid var(--rose-soft);border-color:var(-
 
 /* 미리보기 (A4) */
 .sheet{background:#fff;width:100%;max-width:794px;min-height:1000px;margin:0 auto;padding:44px 48px;border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 30px rgba(120,60,80,.08);font-size:13px;line-height:1.6}
+.sheet.en{font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;font-size:12.5px}
 .sheet .head{border-bottom:3px solid var(--rose);padding-bottom:14px;margin-bottom:16px}
 .sheet .nm{font-size:30px;font-weight:700;letter-spacing:.02em}
 .sheet .nm small{font-size:15px;font-weight:400;color:var(--mute);margin-left:8px}
@@ -79,6 +87,7 @@ input:focus,textarea:focus{outline:2px solid var(--rose-soft);border-color:var(-
 <header class="top">
   <h1>GLOBAL BEAUTY RESUME<small>K-뷰티 해외영업 지원자를 위한 이력서 빌더</small></h1>
   <div class="btns">
+    <div class="seg"><button id="langKo" class="on">한국어</button><button id="langEn">English</button></div>
     <button id="sample">예시 채우기</button>
     <button id="reset">초기화</button>
     <button id="print" class="primary">PDF로 저장 / 인쇄</button>
@@ -91,24 +100,56 @@ input:focus,textarea:focus{outline:2px solid var(--rose-soft);border-color:var(-
 </div>
 
 <script>
+/* ---------- 언어별 프리셋 ---------- */
 const REGIONS = ['북미','중화권(중국·홍콩·대만)','일본','동남아','중동·할랄','유럽','CIS·러시아','중남미','인도·남아시아'];
 const SKILLS = ['바이어 발굴·콜드메일','견적·PI 작성','수출입 서류(CI·PL·B/L)','인코텀즈','원산지증명·FTA 활용','무역결제(L/C·T/T)','해외 화장품 인증(FDA·CPNP·NMPA)','할랄 인증 대응','해외 전시회(Cosmoprof 등) 참가','아마존·쇼피·티몰 입점','해외 SNS·인플루언서 마케팅','시장·경쟁사 조사','계약서 검토·협상','ERP(더존·SAP)','엑셀·파워포인트'];
 const CERT_PRESETS = ['무역영어 1급','국제무역사','원산지관리사','FTA관리사','관세사','물류관리사','화장품조제관리사','TOEIC','OPIc','HSK','JLPT'];
 
-const LISTS = {
-  career:{title:'경력 · 인턴',hint:'성과는 숫자로! 예) "동남아 바이어 12곳 발굴, 샘플 발송 후 3곳과 첫 PO 체결(연 2.4억)"',
-    cols:[['org','회사/기관'],['role','직무'],['period','기간 (예: 2024.07–2024.12)'],['desc','주요 업무와 성과','ta']]},
-  global:{title:'해외 경험 · 전시회 · 프로젝트',hint:'교환학생, 어학연수, 무역 공모전, 전시회 참가, SNS 해외 마케팅 등',
-    cols:[['title','내용'],['period','기간'],['desc','설명','ta']]},
-  lang:{title:'어학',hint:'시험 점수와 실제 비즈니스 사용 경험(메일·통화·협상)을 함께 적으면 좋아요.',
-    cols:[['lang','언어'],['test','시험/수준'],['score','점수/등급']]},
-  cert:{title:'자격증',hint:'아래 칩을 눌러 빠르게 추가하세요.',cols:[['name','자격증명'],['date','취득일']]},
-  edu:{title:'학력',cols:[['school','학교'],['major','전공'],['period','기간']]}
+const I18N = {
+ ko:{
+  regions:REGIONS, skills:SKILLS, certs:CERT_PRESETS,
+  basic:[['name','이름'],['nameEn','영문 이름']],
+  posPH:'예) K-뷰티 해외영업 (신입)',
+  introTip:'공식: <b>[언어/지역] + [수출 실무 경험] + [뷰티 제품 이해]</b>를 2~3문장으로.',
+  mkts:'담당 희망',
+  lists:{
+   career:{title:'경력 · 인턴',hint:'성과는 숫자로! 예) "동남아 바이어 12곳 발굴, 샘플 발송 후 3곳과 첫 PO 체결(연 2.4억)"',
+     cols:[['org','회사/기관'],['role','직무'],['period','기간 (예: 2024.07–2024.12)'],['desc','주요 업무와 성과','ta']]},
+   global:{title:'해외 경험 · 전시회 · 프로젝트',hint:'교환학생, 어학연수, 무역 공모전, 전시회 참가, SNS 해외 마케팅 등',
+     cols:[['title','내용'],['period','기간'],['desc','설명','ta']]},
+   lang:{title:'어학',hint:'시험 점수와 실제 비즈니스 사용 경험(메일·통화·협상)을 함께 적으면 좋아요.',
+     cols:[['lang','언어'],['test','시험/수준'],['score','점수/등급']]},
+   cert:{title:'자격증',hint:'아래 칩을 눌러 빠르게 추가하세요.',cols:[['name','자격증명'],['date','취득일']]},
+   edu:{title:'학력',cols:[['school','학교'],['major','전공'],['period','기간']]}
+  }
+ },
+ en:{
+  regions:['North America','Greater China (China·HK·Taiwan)','Japan','Southeast Asia','Middle East (Halal)','Europe','CIS / Russia','Latin America','India / South Asia'],
+  skills:['Buyer sourcing & cold outreach','Quotation / proforma invoice (PI)','Export documents (CI·PL·B/L)','Incoterms','Certificate of origin & FTA utilization','Trade payment terms (L/C·T/T)','Cosmetics regulatory (FDA·CPNP·NMPA)','Halal certification','Trade shows (Cosmoprof, etc.)','Marketplace onboarding (Amazon·Shopee·Tmall)','Global social media & influencer marketing','Market & competitor research','Contract review & negotiation','ERP (SAP, Douzone)','Excel & PowerPoint'],
+  certs:['Trade English Level 1 (KCCI)','Certified International Trade Specialist (KITA)','Certified Origin Management Specialist','Certified FTA Specialist','Licensed Customs Broker','Certified Logistics Manager','Cosmetics Formulation Manager (MFDS)','TOEIC','OPIc','HSK','JLPT'],
+  basic:[['name','Full name'],['loc','Location (City, Country)']],
+  posPH:'e.g. Overseas Sales Associate – K-Beauty (Entry-level)',
+  introTip:'Formula: <b>[languages / markets] + [hands-on export experience] + [beauty product knowledge]</b> in 2–3 sentences.',
+  mkts:'Target markets',
+  lists:{
+   career:{title:'Experience · Internships (경력)',hint:'Start each bullet with an action verb and add numbers. e.g. "• Sourced 120 SEA buyers; closed 3 first POs (≈ KRW 240M/yr)"',
+     cols:[['org','Company'],['role','Job title'],['period','Period (e.g. Jul 2024 – Dec 2024)'],['desc','Responsibilities & results (• bullets)','ta']]},
+   global:{title:'Global Experience & Projects (해외 경험)',hint:'Study abroad, trade shows, trade competitions, overseas marketing projects.',
+     cols:[['title','Title'],['period','Period'],['desc','Description','ta']]},
+   lang:{title:'Languages (어학)',hint:'Use clear levels: Native · Fluent · Professional working · Conversational · Basic.',
+     cols:[['lang','Language'],['test','Test / Level'],['score','Score / Proficiency']]},
+   cert:{title:'Certifications (자격증)',hint:'Tap a chip to add, then enter the date.',cols:[['name','Certification'],['date','Date (e.g. May 2024)']]},
+   edu:{title:'Education (학력)',cols:[['school','University'],['major','Degree / Major'],['period','Period']]}
+  }
+ }
 };
+let LANG='ko';
+const P = () => I18N[LANG];
+const toCur = (v,list) => LANG==='ko' ? v : (I18N.en[list][I18N.ko[list].indexOf(v)] || v);
 
-const EMPTY = {name:'',nameEn:'',email:'',phone:'',link:'',position:'',regions:[],intro:'',skills:[],career:[],global:[],lang:[],cert:[],edu:[]};
+const EMPTY = {name:'',nameEn:'',loc:'',email:'',phone:'',link:'',position:'',regions:[],intro:'',skills:[],career:[],global:[],lang:[],cert:[],edu:[]};
 const SAMPLE = {
-  name:'김하나',nameEn:'Hana Kim',email:'hana.kim@example.com',phone:'010-1234-5678',link:'linkedin.com/in/hana-kim',
+ ko:{name:'김하나',nameEn:'Hana Kim',loc:'',email:'hana.kim@example.com',phone:'010-1234-5678',link:'linkedin.com/in/hana-kim',
   position:'K-뷰티 해외영업 (신입)',regions:['동남아','북미'],
   intro:'영어·중국어로 바이어와 직접 소통하며 화장품 수출 실무를 경험했습니다. 샘플 발송부터 PO 확정, 선적 서류 관리까지 전 과정을 수행했고, 제품 성분과 현지 규제를 이해하는 영업 담당자로 성장하고 싶습니다.',
   skills:['바이어 발굴·콜드메일','수출입 서류(CI·PL·B/L)','인코텀즈','해외 화장품 인증(FDA·CPNP·NMPA)','해외 전시회(Cosmoprof 등) 참가'],
@@ -116,63 +157,97 @@ const SAMPLE = {
   global:[{title:'Cosmoprof Asia 부스 스태프',period:'2024.11',desc:'바이어 상담 통역 및 명함 정리, 후속 메일 40건 발송'}],
   lang:[{lang:'영어',test:'TOEIC Speaking',score:'IH (150)'},{lang:'중국어',test:'HSK',score:'5급'}],
   cert:[{name:'무역영어 1급',date:'2024.05'},{name:'화장품조제관리사',date:'2024.11'}],
-  edu:[{school:'○○대학교',major:'국제통상학 / 경영학(복수)',period:'2019.03–2025.02'}]
+  edu:[{school:'○○대학교',major:'국제통상학 / 경영학(복수)',period:'2019.03–2025.02'}]},
+ en:{name:'Hana Kim',nameEn:'',loc:'Seoul, South Korea',email:'hana.kim@example.com',phone:'+82 10-1234-5678',link:'linkedin.com/in/hana-kim',
+  position:'Overseas Sales Associate – K-Beauty (Entry-level)',regions:['Southeast Asia','North America'],
+  intro:'Export-focused international trade graduate with hands-on K-beauty sales experience. Communicated directly with overseas buyers in English and Mandarin, and handled the full cycle from sample shipment to PO confirmation and shipping documents. Seeking to grow as a sales associate who understands both ingredients and local regulations.',
+  skills:['Buyer sourcing & cold outreach','Export documents (CI·PL·B/L)','Incoterms','Cosmetics regulatory (FDA·CPNP·NMPA)','Trade shows (Cosmoprof, etc.)'],
+  career:[{org:'XX Cosmetics Co., Ltd.',role:'Overseas Sales Intern',period:'Jul 2024 – Dec 2024',desc:'• Built a prospect list of 120 Southeast Asian buyers; achieved an 18% cold-email response rate\n• Closed first purchase orders with 3 buyers after sample shipments (approx. KRW 240M in annual value)\n• Prepared shipping documents (CI, PL) and coordinated with freight forwarders'}],
+  global:[{title:'Booth Staff & Interpreter, Cosmoprof Asia',period:'Nov 2024',desc:'Supported buyer meetings in English and organized contacts; sent 40 follow-up emails after the show'}],
+  lang:[{lang:'English',test:'TOEIC Speaking',score:'150 / 200 (Intermediate High)'},{lang:'Chinese (Mandarin)',test:'HSK',score:'Level 5'}],
+  cert:[{name:'Trade English Level 1 (KCCI)',date:'May 2024'},{name:'Cosmetics Formulation Manager (MFDS)',date:'Nov 2024'}],
+  edu:[{school:'XX University',major:'B.A. International Trade; Double major in Business Administration',period:'Mar 2019 – Feb 2025'}]}
 };
+const ACTION_VERBS = ['Sourced','Negotiated','Closed','Coordinated','Prepared','Managed','Launched','Expanded','Secured','Analyzed','Streamlined','Presented'];
 
-let S = load();
-function load(){try{return Object.assign(structuredClone(EMPTY),JSON.parse(localStorage.getItem('gbr')||'{}'))}catch{return structuredClone(EMPTY)}}
-function save(){localStorage.setItem('gbr',JSON.stringify(S))}
+/* ---------- 상태 ---------- */
+const norm = o => Object.assign(structuredClone(EMPTY), o);
+function loadDB(){
+  try{const r=JSON.parse(localStorage.getItem('gbr2')||'null'); if(r) return {ko:norm(r.ko),en:norm(r.en),lang:r.lang||'ko'}}catch{}
+  let old={}; try{old=JSON.parse(localStorage.getItem('gbr')||'{}')}catch{}
+  return {ko:norm(old),en:norm({}),lang:'ko'};
+}
+const DB = loadDB();
+LANG = DB.lang;
+let S = DB[LANG];
+function save(){DB[LANG]=S;DB.lang=LANG;localStorage.setItem('gbr2',JSON.stringify(DB))}
 const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- 폼 ---------- */
 function chips(key, options){
   const extra = S[key].filter(x=>!options.includes(x));
   return `<div class="chips">${[...options,...extra].map(o=>`<button type="button" class="chip ${S[key].includes(o)?'on':''}" data-chip="${key}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}
-  <button type="button" class="chip add" data-addchip="${key}">+ 직접 추가</button></div>`;
+  <button type="button" class="chip add" data-addchip="${key}">${LANG==='ko'?'+ 직접 추가':'+ Add your own'}</button></div>`;
 }
 function listHTML(k){
-  const L = LISTS[k];
-  const presets = k==='cert' ? `<div class="chips" style="margin-bottom:10px">${CERT_PRESETS.map(p=>`<button type="button" class="chip" data-preset="${esc(p)}">+ ${esc(p)}</button>`).join('')}</div>` : '';
+  const L = P().lists[k], en = LANG==='en';
+  const presets = k==='cert' ? `<div class="chips" style="margin-bottom:10px">${P().certs.map(p=>`<button type="button" class="chip" data-preset="${esc(p)}">+ ${esc(p)}</button>`).join('')}</div>` : '';
   return `<div class="panel"><h2>${L.title}</h2>${L.hint?`<p class="hint">${L.hint}</p>`:''}${presets}
-  ${S[k].map((it,i)=>`<div class="item"><button class="del" data-del="${k}" data-i="${i}" title="삭제">×</button>
+  ${S[k].map((it,i)=>`<div class="item"><button class="del" data-del="${k}" data-i="${i}" title="${en?'Delete':'삭제'}">×</button>
     ${L.cols.map(([f,ph,t])=>`<label>${ph}</label>${t?`<textarea data-l="${k}" data-i="${i}" data-f="${f}">${esc(it[f])}</textarea>`:`<input data-l="${k}" data-i="${i}" data-f="${f}" value="${esc(it[f])}">`}`).join('')}
   </div>`).join('')}
-  <button class="addbtn" data-add="${k}">+ ${L.title} 추가</button></div>`;
+  <button class="addbtn" data-add="${k}">+ ${en?'Add':''} ${L.title.replace(/ \(.*\)/,'')} ${en?'':'추가'}</button></div>`;
+}
+function enTips(){
+  return `<div class="panel tips-en"><h2>🇺🇸 영문 이력서 작성 가이드</h2>
+  <ul>
+   <li><b>1페이지</b>가 기본. 사진·나이·성별·결혼 여부는 <b>쓰지 않아요</b>.</li>
+   <li>모든 문장을 <b>동사 원형 과거형(Sourced…)</b>으로 시작하고 <b>숫자</b>를 넣으세요.</li>
+   <li>날짜는 <b>Jul 2024 – Dec 2024</b> 형식, 최신순으로 정렬하세요.</li>
+   <li>한국 회사·자격증은 <b>영문명 + 괄호 설명</b>을 적어주세요. (예: XX Cosmetics Co., Ltd.)</li>
+   <li>비자·거주지가 중요한 공고라면 Location에 도시와 국가를 적으세요.</li>
+  </ul>
+  <div class="verbs">${ACTION_VERBS.map(v=>`<span>${v}</span>`).join('')}</div>
+  <button class="copy" data-copyko="1">⬇ 한국어 내용 가져와서 번역 시작하기</button></div>`;
 }
 function renderForm(){
+  const p=P(), en=LANG==='en';
   document.getElementById('form').innerHTML = `
-  <div class="panel"><h2>기본 정보</h2>
-    <div class="row2"><div><label>이름</label><input data-k="name" value="${esc(S.name)}"></div><div><label>영문 이름</label><input data-k="nameEn" value="${esc(S.nameEn)}"></div></div>
-    <div class="row2"><div><label>이메일</label><input data-k="email" value="${esc(S.email)}"></div><div><label>연락처</label><input data-k="phone" value="${esc(S.phone)}"></div></div>
-    <label>링크 (LinkedIn · 포트폴리오)</label><input data-k="link" value="${esc(S.link)}">
+  ${en?enTips():''}
+  <div class="panel"><h2>${en?'Basic Info (기본 정보)':'기본 정보'}</h2>
+    <div class="row2">${p.basic.map(([k,l])=>`<div><label>${l}</label><input data-k="${k}" value="${esc(S[k])}"></div>`).join('')}</div>
+    <div class="row2"><div><label>${en?'Email':'이메일'}</label><input data-k="email" value="${esc(S.email)}"></div><div><label>${en?'Phone (+82 …)':'연락처'}</label><input data-k="phone" value="${esc(S.phone)}"></div></div>
+    <label>${en?'Link (LinkedIn · Portfolio)':'링크 (LinkedIn · 포트폴리오)'}</label><input data-k="link" value="${esc(S.link)}">
   </div>
-  <div class="panel"><h2>지원 포지션</h2>
-    <label>희망 직무</label><input data-k="position" value="${esc(S.position)}" placeholder="예) K-뷰티 해외영업 (신입)">
-    <label>담당하고 싶은 지역</label>${chips('regions',REGIONS)}
+  <div class="panel"><h2>${en?'Target Role (지원 포지션)':'지원 포지션'}</h2>
+    <label>${en?'Job title':'희망 직무'}</label><input data-k="position" value="${esc(S.position)}" placeholder="${esc(p.posPH)}">
+    <label>${en?'Target markets':'담당하고 싶은 지역'}</label>${chips('regions',p.regions)}
   </div>
-  <div class="panel"><h2>한 줄 소개</h2>
-    <div class="tip">공식: <b>[언어/지역] + [수출 실무 경험] + [뷰티 제품 이해]</b>를 2~3문장으로.</div>
+  <div class="panel"><h2>${en?'Summary (한 줄 소개)':'한 줄 소개'}</h2>
+    <div class="tip">${p.introTip}</div>
     <textarea data-k="intro">${esc(S.intro)}</textarea>
   </div>
-  <div class="panel"><h2>핵심 역량</h2><p class="hint">해당하는 것만 눌러 선택하세요.</p>${chips('skills',SKILLS)}</div>
+  <div class="panel"><h2>${en?'Core Skills (핵심 역량)':'핵심 역량'}</h2><p class="hint">${en?'Tap the ones that apply.':'해당하는 것만 눌러 선택하세요.'}</p>${chips('skills',p.skills)}</div>
   ${['career','global','lang','cert','edu'].map(listHTML).join('')}`;
 }
 
 /* ---------- 미리보기 ---------- */
 const sec = (title, body) => `<h3>${title}</h3>${body}`;
 function renderSheet(){
+  const en = LANG==='en';
+  const sh = document.getElementById('sheet'); sh.classList.toggle('en',en);
   const has = a => a.filter(x=>Object.values(x).some(v=>v&&String(v).trim()));
-  const contact = [S.email,S.phone,S.link].filter(Boolean).map(esc).join(' · ');
-  const pos = [S.position, S.regions.length?`담당 희망: ${S.regions.join(', ')}`:''].filter(Boolean).map(esc).join(' | ');
+  const contact = (en?[S.loc,S.email,S.phone,S.link]:[S.email,S.phone,S.link]).filter(Boolean).map(esc).join(' · ');
+  const pos = [S.position, S.regions.length?`${P().mkts}${en?': ':': '}${S.regions.join(', ')}`:''].filter(Boolean).map(esc).join(' | ');
   const entry = (t,p,s,d) => `<div class="e"><div class="t"><span>${esc(t)}</span><span class="p">${esc(p)}</span></div>${s?`<div class="s">${esc(s)}</div>`:''}${d?`<div class="d">${esc(d)}</div>`:''}</div>`;
   const career = has(S.career), glob = has(S.global), lang = has(S.lang), cert = has(S.cert), edu = has(S.edu);
-  document.getElementById('sheet').innerHTML = `
-  <div class="head"><div class="nm">${esc(S.name)||'<span class="empty">이름</span>'}<small>${esc(S.nameEn)}</small></div>
-    <div class="pos">${pos||'<span class="empty">지원 포지션</span>'}</div><div class="ct">${contact}</div></div>
+  sh.innerHTML = `
+  <div class="head"><div class="nm">${esc(S.name)||`<span class="empty">${en?'Your Name':'이름'}</span>`}${en?'':`<small>${esc(S.nameEn)}</small>`}</div>
+    <div class="pos">${pos||`<span class="empty">${en?'Target Role':'지원 포지션'}</span>`}</div><div class="ct">${contact}</div></div>
   ${S.intro?sec('Summary',`<div class="d" style="white-space:pre-wrap">${esc(S.intro)}</div>`):''}
   ${S.skills.length?sec('Core Skills',`<div class="tags">${S.skills.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`):''}
   ${career.length?sec('Experience',career.map(c=>entry(c.org,c.period,c.role,c.desc)).join('')):''}
-  ${glob.length?sec('Global Experience',glob.map(c=>entry(c.title,c.period,'',c.desc)).join('')):''}
+  ${glob.length?sec(en?'Global Experience &amp; Projects':'Global Experience',glob.map(c=>entry(c.title,c.period,'',c.desc)).join('')):''}
   <div class="two"><div>${lang.length?sec('Languages',lang.map(l=>entry(l.lang,l.score,l.test,'')).join('')):''}</div>
   <div>${cert.length?sec('Certifications',cert.map(c=>entry(c.name,c.date,'','')).join('')):''}</div></div>
   ${edu.length?sec('Education',edu.map(e=>entry(e.school,e.period,e.major,'')).join('')):''}`;
@@ -190,53 +265,91 @@ form.addEventListener('click',e=>{
   const t=e.target.closest('button'); if(!t) return;
   const d=t.dataset;
   if(d.chip){const a=S[d.chip],v=d.v,i=a.indexOf(v); i<0?a.push(v):a.splice(i,1)}
-  else if(d.addchip){const v=prompt('추가할 항목을 입력하세요'); if(!v) return; S[d.addchip].push(v.trim())}
-  else if(d.add){S[d.add].push(Object.fromEntries(LISTS[d.add].cols.map(c=>[c[0],''])))}
+  else if(d.addchip){const v=prompt(LANG==='ko'?'추가할 항목을 입력하세요':'Enter an item to add'); if(!v) return; S[d.addchip].push(v.trim())}
+  else if(d.add){S[d.add].push(Object.fromEntries(P().lists[d.add].cols.map(c=>[c[0],''])))}
   else if(d.del){S[d.del].splice(+d.i,1)}
   else if(d.preset){S.cert.push({name:d.preset,date:''})}
+  else if(d.copyko){copyFromKo(); return}
   else return;
   save(); renderForm(); renderSheet();
 });
-document.getElementById('sample').onclick=()=>{S=structuredClone(SAMPLE);save();renderForm();renderSheet()};
-document.getElementById('reset').onclick=()=>{if(confirm('입력한 내용을 모두 지울까요?')){S=structuredClone(EMPTY);save();renderForm();renderSheet()}};
+
+/* 한국어 → 영어: 프리셋 항목은 영문으로 자동 변환, 나머지 텍스트는 번역용으로 복사 */
+function copyFromKo(){
+  const k = DB.ko;
+  const hasData = Object.values(S).some(v=>Array.isArray(v)?v.length:v);
+  if(hasData && !confirm('현재 영문 이력서 내용을 한국어 내용으로 덮어쓸까요?')) return;
+  const cv = (arr,list)=>arr.map(v=>{const i=I18N.ko[list].indexOf(v);return i<0?v:I18N.en[list][i]});
+  S = norm(structuredClone(k));
+  S.name = k.nameEn || k.name; S.nameEn='';
+  S.regions = cv(k.regions,'regions'); S.skills = cv(k.skills,'skills');
+  S.cert = k.cert.map(c=>({...c,name:cv([c.name],'certs')[0]}));
+  save(); renderForm(); renderSheet();
+  alert('복사했어요. 이름·지역·역량·자격증 프리셋은 영어로 바뀌었어요.\n남은 한국어 문장(소개·경력·학력 등)은 영어로 직접 바꿔 주세요.');
+}
+
+function setLang(l){
+  DB[LANG]=S; LANG=l; DB.lang=l; S=DB[l];
+  document.getElementById('langKo').classList.toggle('on',l==='ko');
+  document.getElementById('langEn').classList.toggle('on',l==='en');
+  document.documentElement.lang = l;
+  save(); renderForm(); renderSheet();
+}
+document.getElementById('langKo').onclick=()=>setLang('ko');
+document.getElementById('langEn').onclick=()=>setLang('en');
+document.getElementById('sample').onclick=()=>{S=norm(structuredClone(SAMPLE[LANG]));save();renderForm();renderSheet()};
+document.getElementById('reset').onclick=()=>{if(confirm(LANG==='ko'?'입력한 내용을 모두 지울까요?':'Clear the English resume?')){S=norm({});save();renderForm();renderSheet()}};
 document.getElementById('print').onclick=()=>window.print();
+const _title = document.title;
+window.onbeforeprint=()=>{document.title=(S.name||'Resume').replace(/\s+/g,'_')+'_'+(LANG==='en'?'Resume_EN':'이력서')};
+window.onafterprint=()=>{document.title=_title};
 
 /* ---------- 공고 키워드 분석 ---------- */
 const KW = [
   {g:'어학',label:'영어',p:['영어','english','toeic','토익','opic','오픽'],tip:'TOEIC/OPIc 점수와 영문 메일·통화 경험을 어학/경력 칸에 적으세요.'},
-  {g:'어학',label:'중국어',p:['중국어','chinese','hsk','mandarin'],tip:'HSK 급수와 바이어 소통 경험을 적으세요.'},
+  {g:'어학',label:'중국어',p:['중국어','chinese','mandarin','hsk'],tip:'HSK 급수와 바이어 소통 경험을 적으세요.'},
   {g:'어학',label:'일본어',p:['일본어','japanese','jlpt'],tip:'JLPT 급수를 어학 칸에 적으세요.'},
-  {g:'어학',label:'베트남어·태국어 등 현지어',p:['베트남어','태국어','인니어','인도네시아어','아랍어','스페인어','러시아어'],tip:'가능한 수준(일상/비즈니스)을 솔직하게 적으세요.'},
-  {g:'자격증',label:'무역영어',p:['무역영어'],cert:'무역영어 1급'},
-  {g:'자격증',label:'국제무역사',p:['국제무역사'],cert:'국제무역사'},
-  {g:'자격증',label:'원산지관리사',p:['원산지관리사'],cert:'원산지관리사'},
-  {g:'자격증',label:'FTA관리사',p:['fta관리사'],cert:'FTA관리사'},
-  {g:'자격증',label:'관세사·물류관리사',p:['관세사','물류관리사'],cert:'물류관리사'},
-  {g:'자격증',label:'화장품조제관리사',p:['화장품조제관리사','조제관리사'],cert:'화장품조제관리사'},
-  {g:'실무',label:'바이어 발굴·신규 거래선',p:['바이어','buyer','거래선','거래처','콜드메일','신규 개척','개척'],skill:'바이어 발굴·콜드메일',tip:'발굴 수·응답률·계약 건수로 표현하세요.'},
-  {g:'실무',label:'견적·오퍼',p:['견적','오퍼','proforma','p/i'],skill:'견적·PI 작성'},
-  {g:'실무',label:'수출입 서류·선적',p:['인보이스','invoice','packing','b/l','선적','무역서류','수출입','포워딩','포워더'],skill:'수출입 서류(CI·PL·B/L)'},
+  {g:'어학',label:'베트남어·태국어 등 현지어',p:['베트남어','태국어','인니어','인도네시아어','아랍어','스페인어','러시아어','vietnamese','thai ','arabic','spanish'],tip:'가능한 수준(일상/비즈니스)을 솔직하게 적으세요.'},
+  {g:'자격증',label:'무역영어',p:['무역영어','trade english'],cert:'무역영어 1급'},
+  {g:'자격증',label:'국제무역사',p:['국제무역사','international trade specialist'],cert:'국제무역사'},
+  {g:'자격증',label:'원산지관리사',p:['원산지관리사','origin management'],cert:'원산지관리사'},
+  {g:'자격증',label:'FTA관리사',p:['fta관리사','fta specialist'],cert:'FTA관리사'},
+  {g:'자격증',label:'관세사·물류관리사',p:['관세사','물류관리사','customs broker','logistics manager'],cert:'물류관리사'},
+  {g:'자격증',label:'화장품조제관리사',p:['화장품조제관리사','조제관리사','formulation manager'],cert:'화장품조제관리사'},
+  {g:'실무',label:'바이어 발굴·신규 거래선',p:['바이어','buyer','거래선','거래처','콜드메일','신규 개척','개척','sourcing','prospect','lead generation','distributor','new accounts'],skill:'바이어 발굴·콜드메일',tip:'발굴 수·응답률·계약 건수로 표현하세요.'},
+  {g:'실무',label:'견적·오퍼',p:['견적','오퍼','proforma','quotation','quote'],skill:'견적·PI 작성'},
+  {g:'실무',label:'수출입 서류·선적',p:['인보이스','invoice','packing','b/l','선적','무역서류','수출입','포워딩','포워더','shipping documents','export documents','documentation','forwarder','shipment'],skill:'수출입 서류(CI·PL·B/L)'},
   {g:'실무',label:'인코텀즈',p:['incoterms','인코텀즈'],skill:'인코텀즈'},
-  {g:'실무',label:'원산지·FTA',p:['원산지','fta'],skill:'원산지증명·FTA 활용'},
-  {g:'실무',label:'무역결제',p:['l/c','t/t','신용장','대금 결제','결제조건'],skill:'무역결제(L/C·T/T)'},
-  {g:'실무',label:'해외 인증·규제',p:['fda','cpnp','nmpa','mocra','인증','규제','등록'],skill:'해외 화장품 인증(FDA·CPNP·NMPA)'},
+  {g:'실무',label:'원산지·FTA',p:['원산지','fta','certificate of origin'],skill:'원산지증명·FTA 활용'},
+  {g:'실무',label:'무역결제',p:['l/c','t/t','신용장','대금 결제','결제조건','letter of credit','payment terms'],skill:'무역결제(L/C·T/T)'},
+  {g:'실무',label:'해외 인증·규제',p:['fda','cpnp','nmpa','mocra','인증','규제','등록','regulatory','compliance','registration'],skill:'해외 화장품 인증(FDA·CPNP·NMPA)'},
   {g:'실무',label:'할랄',p:['할랄','halal'],skill:'할랄 인증 대응'},
-  {g:'실무',label:'전시회·박람회',p:['전시회','박람회','cosmoprof','expo'],skill:'해외 전시회(Cosmoprof 등) 참가'},
-  {g:'실무',label:'온라인 플랫폼 입점',p:['아마존','amazon','쇼피','shopee','티몰','tmall','라자다','lazada','틱톡샵','플랫폼'],skill:'아마존·쇼피·티몰 입점'},
-  {g:'실무',label:'해외 SNS·인플루언서',p:['sns','인플루언서','틱톡','인스타'],skill:'해외 SNS·인플루언서 마케팅'},
-  {g:'실무',label:'시장·경쟁사 조사',p:['시장조사','시장 조사','트렌드','리서치','경쟁사'],skill:'시장·경쟁사 조사'},
-  {g:'실무',label:'계약·협상',p:['계약','협상','negotiat'],skill:'계약서 검토·협상'},
+  {g:'실무',label:'전시회·박람회',p:['전시회','박람회','cosmoprof','expo','trade show','tradeshow','exhibition'],skill:'해외 전시회(Cosmoprof 등) 참가'},
+  {g:'실무',label:'온라인 플랫폼 입점',p:['아마존','amazon','쇼피','shopee','티몰','tmall','라자다','lazada','틱톡샵','플랫폼','marketplace','e-commerce','ecommerce'],skill:'아마존·쇼피·티몰 입점'},
+  {g:'실무',label:'해외 SNS·인플루언서',p:['sns','인플루언서','틱톡','인스타','social media','influencer'],skill:'해외 SNS·인플루언서 마케팅'},
+  {g:'실무',label:'시장·경쟁사 조사',p:['시장조사','시장 조사','트렌드','리서치','경쟁사','market research','market analysis','competitor'],skill:'시장·경쟁사 조사'},
+  {g:'실무',label:'계약·협상',p:['계약','협상','negotiat','contract'],skill:'계약서 검토·협상'},
   {g:'툴',label:'ERP',p:['erp','sap','더존'],skill:'ERP(더존·SAP)'},
-  {g:'툴',label:'엑셀·파워포인트',p:['엑셀','excel','파워포인트','ppt'],skill:'엑셀·파워포인트'}
+  {g:'툴',label:'엑셀·파워포인트',p:['엑셀','excel','파워포인트','ppt','powerpoint'],skill:'엑셀·파워포인트'}
 ];
-const REGION_KW = {'북미':['미국','캐나다','북미'],'중화권(중국·홍콩·대만)':['중국','홍콩','대만','china'],'일본':['일본','japan'],'동남아':['동남아','베트남','태국','인도네시아','말레이시아','필리핀','싱가포르','asean'],'중동·할랄':['중동','사우디','uae','아랍'],'유럽':['유럽','europe','독일','프랑스','영국'],'CIS·러시아':['러시아','cis','카자흐'],'중남미':['중남미','브라질','멕시코'],'인도·남아시아':['india','인도 시장','인도 지역']};
-const STOP = new Set(['및','등','있는','있으며','대한','통한','위한','경우','가능','우대','필수','근무','업무','담당','관련','이상','이하','경험','보유','지원','채용','모집','자격','요건','우대사항','주요','수행','가능자','있는지','또는','하는','합니다','있습니다','the','and','for','with','you','our','are']);
+const REGION_KW = [
+  ['미국','캐나다','북미','north america','united states','u.s.','canada'],
+  ['중국','홍콩','대만','china','hong kong','taiwan'],
+  ['일본','japan'],
+  ['동남아','베트남','태국','인도네시아','말레이시아','필리핀','싱가포르','asean','southeast asia','vietnam','thailand','indonesia','malaysia','philippines','singapore'],
+  ['중동','사우디','uae','아랍','middle east','saudi','gcc'],
+  ['유럽','europe','독일','프랑스','영국','germany','france','united kingdom'],
+  ['러시아','cis','카자흐','russia'],
+  ['중남미','브라질','멕시코','latin america','brazil','mexico'],
+  ['india','인도 시장','인도 지역']
+];
+const STOP = new Set(['및','등','있는','있으며','대한','통한','위한','경우','가능','우대','필수','근무','업무','담당','관련','이상','이하','경험','보유','지원','채용','모집','자격','요건','우대사항','주요','수행','가능자','있는지','또는','하는','합니다','있습니다','the','and','for','with','you','our','are','will','have','this','that','from','your','who','able','work','team']);
 let analyzed = false;
 
 function flat(v){return v==null?'':typeof v==='object'?Object.values(v).map(flat).join(' '):String(v)}
 function analysisShell(){
   document.getElementById('analyze').innerHTML = `<div class="panel az"><h2>🔍 채용공고 키워드 분석</h2>
-    <p class="hint">지원할 공고의 자격요건·우대사항을 붙여넣으면, 내 이력서에 빠진 키워드를 찾아드려요. (입력 내용은 이 브라우저 밖으로 전송되지 않아요)</p>
+    <p class="hint">지원할 공고의 자격요건·우대사항을 붙여넣으면, 지금 편집 중인 이력서(한국어/영어)에 빠진 키워드를 찾아드려요. 한글·영문 공고 모두 가능합니다. (입력 내용은 이 브라우저 밖으로 전송되지 않아요)</p>
     <textarea id="post" placeholder="예) 동남아·북미 지역 신규 바이어 발굴 및 수출 계약 / 영어 능통자 / 무역영어 자격증 우대 / FDA·CPNP 인증 경험자 …">${esc(localStorage.getItem('gbr_post')||'')}</textarea>
     <button class="go" id="goAnalyze">공고 분석하기</button><div id="azResult"></div></div>`;
   document.getElementById('goAnalyze').onclick=()=>{analyzed=true;runAnalysis()};
@@ -251,13 +364,18 @@ function runAnalysis(){
   const have = found.filter(k=>k.p.some(x=>blob.includes(x)));
   const miss = found.filter(k=>!have.includes(k));
   const pct = found.length?Math.round(have.length/found.length*100):0;
-  const rtext = text.replace(/중국어|일본어|영국식/g,'');
-  const regs = REGIONS.filter(r=>(REGION_KW[r]||[]).some(x=>rtext.includes(x)));
+  const rtext = text.replace(/중국어|일본어|영국식|chinese|japanese/g,'');
+  const regs = P().regions.filter((r,i)=>REGION_KW[i].some(x=>rtext.includes(x)));
   const regMiss = regs.filter(r=>!S.regions.includes(r));
   const cnt = {}; (text.match(/[가-힣a-z]{2,}/g)||[]).forEach(w=>{if(!STOP.has(w))cnt[w]=(cnt[w]||0)+1});
   const freq = Object.entries(cnt).filter(([,n])=>n>=2).sort((a,b)=>b[1]-a[1]).slice(0,12);
-  const addBtn = k => k.skill&&!S.skills.includes(k.skill)?`<button data-az-skill="${esc(k.skill)}">+ 역량에 추가</button>`:k.cert?`<button data-az-cert="${esc(k.cert)}">+ 자격증에 추가</button>`:'';
+  const addBtn = k => {
+    if(k.skill){const s=toCur(k.skill,'skills');return S.skills.includes(s)?'':`<button data-az-skill="${esc(s)}">+ 역량에 추가</button>`}
+    if(k.cert){return `<button data-az-cert="${esc(toCur(k.cert,'certs'))}">+ 자격증에 추가</button>`}
+    return '';
+  };
   box.innerHTML = `
+   <p class="note" style="margin:10px 0 0">분석 대상: <b>${LANG==='ko'?'한국어':'English'} 이력서</b></p>
    <div class="score"><b>${pct}%</b><div class="bar"><i style="width:${pct}%"></i></div></div>
    <p class="note" style="margin:0">공고에서 찾은 핵심 키워드 ${found.length}개 중 ${have.length}개가 내 이력서에 있어요.</p>
    ${have.length?`<h4>✅ 이미 갖춘 키워드</h4><div class="ok">${have.map(k=>`<span>${esc(k.label)}</span>`).join('')}</div>`:''}
@@ -278,6 +396,8 @@ const _renderSheet = renderSheet;
 renderSheet = function(){_renderSheet(); runAnalysis()};
 
 analysisShell();
+document.getElementById('langKo').classList.toggle('on',LANG==='ko');
+document.getElementById('langEn').classList.toggle('on',LANG==='en');
 renderForm(); renderSheet();
 </script>
 </body>
