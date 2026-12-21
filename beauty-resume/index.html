@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GLOBAL BEAUTY RESUME · 뷰티 해외영업 이력서 빌더</title>
 <style>
-:root{--rose:#c2185b;--rose-soft:#fce4ec;--ink:#2b2226;--mute:#7a6d72;--line:#ecdfe3;--bg:#faf5f6}
+:root{--accent:#1f3a5f;--accent-soft:#e6edf6;--ink:#1b2430;--mute:#667085;--line:#dde3ec;--bg:#f3f5f8}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Pretendard","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
 header.top{padding:18px 28px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -13,64 +13,78 @@ header.top h1{margin:0;font-size:18px;letter-spacing:.08em}
 header.top h1 small{display:block;font-size:12px;letter-spacing:0;color:var(--mute);font-weight:400;margin-top:2px}
 .btns{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .btns button{font:inherit;font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}
-.btns button.primary{background:var(--rose);color:#fff;border-color:var(--rose)}
-.seg{display:inline-flex;border:1px solid var(--rose);border-radius:999px;overflow:hidden;margin-right:6px}
-.btns .seg button{border:0;border-radius:0;padding:8px 16px;color:var(--rose)}
-.btns .seg button.on{background:var(--rose);color:#fff}
+.btns button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.seg{display:inline-flex;border:1px solid var(--accent);border-radius:999px;overflow:hidden;margin-right:6px}
+.btns .seg button{border:0;border-radius:0;padding:8px 16px;color:var(--accent)}
+.btns .seg button.on{background:var(--accent);color:#fff}
 .wrap{display:grid;grid-template-columns:minmax(340px,460px) 1fr;gap:24px;padding:24px 28px;max-width:1400px;margin:auto}
 @media(max-width:900px){.wrap{grid-template-columns:1fr}}
 .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
-.panel h2{margin:0 0 12px;font-size:15px;color:var(--rose)}
+.panel h2{margin:0 0 12px;font-size:15px;color:var(--accent)}
 .panel p.hint{margin:-6px 0 12px;font-size:12px;color:var(--mute);line-height:1.5}
 label{display:block;font-size:12px;color:var(--mute);margin:8px 0 3px}
 input,textarea{width:100%;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
 textarea{min-height:72px;resize:vertical}
-input:focus,textarea:focus{outline:2px solid var(--rose-soft);border-color:var(--rose)}
+input:focus,textarea:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font:inherit;font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
-.chip.on{background:var(--rose);border-color:var(--rose);color:#fff}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .chip.add{border-style:dashed;color:var(--mute)}
 .item{border:1px dashed var(--line);border-radius:10px;padding:8px 12px 12px;margin-bottom:10px;position:relative}
 .item .del{position:absolute;top:6px;right:8px;border:0;background:none;color:var(--mute);cursor:pointer;font-size:16px}
-.addbtn{font:inherit;font-size:13px;border:1px dashed var(--rose);color:var(--rose);background:none;border-radius:8px;padding:7px 12px;cursor:pointer;width:100%}
-.tip{background:var(--rose-soft);border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.55;margin-bottom:8px}
+.addbtn{font:inherit;font-size:13px;border:1px dashed var(--accent);color:var(--accent);background:none;border-radius:8px;padding:7px 12px;cursor:pointer;width:100%}
+.tip{background:var(--accent-soft);border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.55;margin-bottom:8px}
 .tips-en ul{margin:0 0 10px;padding-left:18px;font-size:12.5px;line-height:1.65}
-.tips-en .verbs span{display:inline-block;font-size:12px;background:#f1ecee;border-radius:4px;padding:2px 8px;margin:0 4px 4px 0;font-family:Arial,sans-serif}
-.tips-en .copy{font:inherit;font-size:13px;width:100%;padding:8px;border:1px solid var(--rose);color:var(--rose);background:#fff;border-radius:8px;cursor:pointer;margin-top:6px}
+.tips-en .verbs span{display:inline-block;font-size:12px;background:#eceff4;border-radius:4px;padding:2px 8px;margin:0 4px 4px 0;font-family:Arial,sans-serif}
+.tips-en .copy{font:inherit;font-size:13px;width:100%;padding:8px;border:1px solid var(--accent);color:var(--accent);background:#fff;border-radius:8px;cursor:pointer;margin-top:6px}
 
 /* 공고 분석 */
 .az textarea{min-height:110px}
-.az .go{margin-top:8px;width:100%;font:inherit;font-size:14px;padding:10px;border:0;border-radius:8px;background:var(--rose);color:#fff;cursor:pointer}
+.az .go{margin-top:8px;width:100%;font:inherit;font-size:14px;padding:10px;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer}
 .az .score{display:flex;align-items:center;gap:12px;margin:14px 0 4px}
-.az .score b{font-size:30px;color:var(--rose)}
-.az .bar{flex:1;height:8px;background:var(--rose-soft);border-radius:99px;overflow:hidden}
-.az .bar i{display:block;height:100%;background:var(--rose)}
+.az .score b{font-size:30px;color:var(--accent)}
+.az .bar{flex:1;height:8px;background:var(--accent-soft);border-radius:99px;overflow:hidden}
+.az .bar i{display:block;height:100%;background:var(--accent)}
 .az h4{margin:14px 0 6px;font-size:13px}
 .az .ok span,.az .freq span{display:inline-block;font-size:12px;padding:3px 9px;border-radius:999px;margin:0 4px 4px 0}
 .az .ok span{background:#e6f4ea;color:#1e6b3a}
-.az .freq span{background:#f1ecee;color:var(--ink)}
+.az .freq span{background:#eceff4;color:var(--ink)}
 .az .miss{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-bottom:6px;font-size:12.5px}
 .az .miss small{display:block;color:var(--mute);font-size:11.5px}
-.az .miss button{font:inherit;font-size:12px;border:1px solid var(--rose);color:var(--rose);background:#fff;border-radius:999px;padding:4px 10px;cursor:pointer;white-space:nowrap}
+.az .miss button{font:inherit;font-size:12px;border:1px solid var(--accent);color:var(--accent);background:#fff;border-radius:999px;padding:4px 10px;cursor:pointer;white-space:nowrap}
 .az .note{font-size:11.5px;color:var(--mute);margin-top:8px}
 
+/* 자소서 도우미 */
+.cl .clbar{display:flex;gap:8px;align-items:center;margin:10px 0 8px}
+.cl .clbar .chip{background:var(--accent);color:#fff;border-color:var(--accent);padding:7px 14px;font-size:13px}
+.cl select{font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;margin-left:auto}
+.cl textarea{min-height:230px;line-height:1.65}
+.cl .gauge{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:12.5px}
+.cl .gauge .bar{flex:1;height:8px;background:var(--accent-soft);border-radius:99px;overflow:hidden}
+.cl .gauge .bar i{display:block;height:100%;background:var(--accent)}
+.cl .gauge.over b{color:#b42318}.cl .gauge.over .bar i{background:#b42318}
+.cl .ck{font-size:12.5px;line-height:1.55;padding:5px 0;border-bottom:1px solid var(--line)}
+.cl .ck small{display:block;color:var(--mute);font-size:11.5px}
+.cl .copy{font:inherit;font-size:13px;width:100%;padding:9px;border:1px solid var(--accent);color:var(--accent);background:#fff;border-radius:8px;cursor:pointer;margin-top:12px}
+.cl .note{font-size:11.5px;color:var(--mute);margin-top:8px}
+
 /* 미리보기 (A4) */
-.sheet{background:#fff;width:100%;max-width:794px;min-height:1000px;margin:0 auto;padding:44px 48px;border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 30px rgba(120,60,80,.08);font-size:13px;line-height:1.6}
+.sheet{background:#fff;width:100%;max-width:794px;min-height:1000px;margin:0 auto;padding:44px 48px;border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 30px rgba(31,58,95,.10);font-size:13px;line-height:1.6}
 .sheet.en{font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;font-size:12.5px}
-.sheet .head{border-bottom:3px solid var(--rose);padding-bottom:14px;margin-bottom:16px}
+.sheet .head{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:16px}
 .sheet .nm{font-size:30px;font-weight:700;letter-spacing:.02em}
 .sheet .nm small{font-size:15px;font-weight:400;color:var(--mute);margin-left:8px}
-.sheet .pos{color:var(--rose);font-weight:600;margin-top:2px}
+.sheet .pos{color:var(--accent);font-weight:600;margin-top:2px}
 .sheet .ct{color:var(--mute);font-size:12px;margin-top:6px}
-.sheet h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);border-bottom:1px solid var(--line);padding-bottom:4px;margin:20px 0 8px}
+.sheet h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:4px;margin:20px 0 8px}
 .sheet .e{margin-bottom:9px}
 .sheet .e .t{display:flex;justify-content:space-between;gap:10px;font-weight:600}
 .sheet .e .t span.p{font-weight:400;color:var(--mute);font-size:12px;white-space:nowrap}
 .sheet .e .s{color:var(--mute);font-size:12px}
 .sheet .e .d{white-space:pre-wrap;margin-top:2px}
-.sheet .tags span{display:inline-block;background:var(--rose-soft);color:var(--rose);border-radius:4px;padding:2px 8px;margin:0 4px 4px 0;font-size:12px}
-.sheet .empty{color:#c8bcc0;font-style:italic}
+.sheet .tags span{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:4px;padding:2px 8px;margin:0 4px 4px 0;font-size:12px}
+.sheet .empty{color:#b4bdca;font-style:italic}
 .sheet .two{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
 
 @media print{
@@ -88,6 +102,7 @@ input:focus,textarea:focus{outline:2px solid var(--rose-soft);border-color:var(-
   <h1>GLOBAL BEAUTY RESUME<small>K-뷰티 해외영업 지원자를 위한 이력서 빌더</small></h1>
   <div class="btns">
     <div class="seg"><button id="langKo" class="on">한국어</button><button id="langEn">English</button></div>
+    <button id="goCL">✍️ 자소서</button>
     <button id="sample">예시 채우기</button>
     <button id="reset">초기화</button>
     <button id="print" class="primary">PDF로 저장 / 인쇄</button>
@@ -95,7 +110,7 @@ input:focus,textarea:focus{outline:2px solid var(--rose-soft);border-color:var(-
 </header>
 
 <div class="wrap">
-  <div class="form"><div id="analyze"></div><div id="form"></div></div>
+  <div class="form"><div id="analyze"></div><div id="form"></div><div id="coverletter"></div></div>
   <div><div class="sheet" id="sheet"></div></div>
 </div>
 
@@ -395,7 +410,159 @@ document.getElementById('analyze').addEventListener('click',e=>{
 const _renderSheet = renderSheet;
 renderSheet = function(){_renderSheet(); runAnalysis()};
 
+/* ---------- 자소서 도우미 ---------- */
+const CL_Q = {
+  motive:{label:'지원동기',guide:'<b>회사·제품 → 내 경험 → 기여 방향</b> 3단 구조로 쓰세요. "어릴 때부터 K-뷰티를 좋아해서"로 시작하기보다 시장·제품 근거를 먼저 대세요.'},
+  skill:{label:'직무 역량',guide:'<b>언어 / 무역 실무 / 제품·규제 이해</b> 3축으로 나누고, 축마다 숫자 1개 이상을 넣으세요.'},
+  star:{label:'도전·문제해결',guide:'<b>상황 → 과제 → 행동 → 결과(STAR)</b>. 분량의 절반은 "내가 한 행동"에 쓰고, 결과는 숫자로. 완성 후 [상황] 같은 라벨은 지우고 문장으로 이으세요.'},
+  goal:{label:'입사 후 포부',guide:'<b>1년 · 3년 · 장기</b>로 나누고, 담당 지역과 목표 수치(거래선 수·매출 등)를 넣으세요.'}
+};
+const CLICHE = {
+  ko:['열심히','최선을 다','성실','끊임없','다양한 경험','글로벌 인재','책임감','도전정신','소통 능력','항상','어릴 때부터'],
+  en:['hard-working','hardworking','passionate','team player','detail-oriented','go-getter','think outside the box','since childhood','best of my ability']
+};
+const CL_DEFAULT = {company:'',item:'',limit:700,q:'motive',t:{ko:{},en:{}}};
+let CL = (()=>{let o={};try{o=JSON.parse(localStorage.getItem('gbr_cl')||'{}')}catch{} const c=Object.assign(structuredClone(CL_DEFAULT),o); c.t={ko:{},en:{},...(o.t||{})}; return c})();
+const clSave = () => localStorage.setItem('gbr_cl',JSON.stringify(CL));
+
+function clData(){
+  const en=LANG==='en';
+  const c=S.career.find(x=>x.org||x.desc)||null;
+  const firstLine=c&&c.desc?(c.desc.split('\n').map(s=>s.replace(/^[-•·\s]+/,'').trim()).filter(Boolean)[0]||'').replace(/[.。]$/,''):'';
+  const gl=S.global.find(x=>x.title)||null;
+  return {en,c,firstLine,gl,
+    regions:S.regions.join(', '),
+    skills:S.skills.slice(0,3),
+    langs:S.lang.filter(l=>l.lang).map(l=>[l.lang,l.test,l.score].filter(Boolean).join(' ')),
+    certs:S.cert.filter(x=>x.name).map(x=>x.name),
+    company:CL.company.trim()||(en?'[Company]':'[회사명]'),
+    item:CL.item.trim()};
+}
+const DRAFTS = {
+ ko:{
+  motive:d=>`${d.company}의 ${d.item||'[대표 브랜드/제품]'}이(가) ${d.regions||'[목표 지역]'} 시장에서 경쟁력을 갖췄다고 판단해 지원했습니다. ${d.c?`${d.c.org||'[기관]'}에서 ${d.c.role||'[직무]'} 업무를 수행하며 다음 성과를 냈습니다: ${d.firstLine||'[핵심 성과: 수치 포함]'}.`:'[관련 경험 1~2문장: 수치 포함]'} 이 과정에서 해외 바이어는 제품 자체보다 [현지 소비자 반응·규제 대응·가격 경쟁력]을 먼저 본다는 점을 배웠습니다. 이 경험을 ${d.company}의 ${d.regions||'[목표 지역]'} 신규 거래선 확대에 연결하겠습니다.`,
+  skill:d=>`해외영업에는 언어, 무역 실무, 제품·규제 이해가 모두 필요하다고 생각합니다.\n\n첫째, 언어입니다. ${d.langs.length?`${d.langs.join(', ')} 역량을 바탕으로 `:''}[바이어와 직접 메일·통화·협상한 경험과 횟수]가 있습니다.\n\n둘째, 무역 실무입니다. ${d.skills.length?`${d.skills.join(', ')} 업무를 `:''}[실제로 처리한 업무와 건수]만큼 수행했습니다.${d.certs.length?` ${d.certs.join(', ')} 자격을 취득하며 기본기를 다졌습니다.`:''}\n\n셋째, 제품 이해입니다. [성분·인증·현지 트렌드를 활용해 문제를 해결한 경험].`,
+  star:d=>`[상황] ${d.gl?`${d.gl.title}${d.gl.period?`(${d.gl.period})`:''}에서 `:'[언제, 어디서] '}[어떤 어려움이 있었는지].\n[과제] 제가 맡은 목표는 [구체적 목표와 기한]이었습니다.\n[행동] 저는 [직접 한 행동 2~3가지: 바이어 응대·자료 제작·협상 방식 등]을 했습니다.\n[결과] ${d.firstLine||'[수치로 표현한 결과]'}. 이 경험으로 [배운 점과 직무 연결]을 얻었습니다.`,
+  goal:d=>`입사 후 1년 안에는 ${d.company}의 [주력 제품군]과 ${d.regions||'[담당 지역]'} 시장의 규제·가격 구조를 익혀 [담당 업무]를 독립적으로 수행하겠습니다.\n3년 안에는 ${d.regions||'[담당 지역]'}에서 [신규 거래선 N곳, 매출 N% 성장]을 달성하겠습니다.\n장기적으로는 [신규 시장 개척·현지 파트너십 구축]을 이끄는 해외영업 전문가로 성장하겠습니다.`
+ },
+ en:{
+  motive:d=>`I am applying to ${d.company} because ${d.item||'[flagship brand/product]'} has strong potential in ${d.regions||'[target markets]'}. ${d.c?`At ${d.c.org||'[organization]'} as ${d.c.role||'[title]'}, my key result was: ${d.firstLine||'[result with numbers]'}.`:'[1–2 sentences of relevant experience with numbers.]'} I learned that overseas buyers look first at [local consumer response, regulatory fit, price competitiveness] before the product itself. I want to apply this to expanding new accounts in ${d.regions||'[target markets]'} for ${d.company}.`,
+  skill:d=>`Overseas sales requires three things: language skills, trade operations, and product and regulatory knowledge.\n\nFirst, language. ${d.langs.length?`With ${d.langs.join(', ')}, `:''}[describe direct emails, calls, or negotiations with buyers and how many].\n\nSecond, trade operations. ${d.skills.length?`I have worked on ${d.skills.join(', ')}: `:''}[tasks handled and volumes].${d.certs.length?` I also earned ${d.certs.join(', ')}.`:''}\n\nThird, product knowledge. [example of using ingredients, certifications, or local trends to solve a problem].`,
+  star:d=>`[Situation] ${d.gl?`During ${d.gl.title}${d.gl.period?` (${d.gl.period})`:''}, `:'[When and where] '}[what made it difficult].\n[Task] My goal was to [specific goal and deadline].\n[Action] I [2–3 actions you personally took: buyer communication, materials, negotiation approach].\n[Result] ${d.firstLine||'[result expressed in numbers]'}. This taught me [lesson linked to the role].`,
+  goal:d=>`Within one year at ${d.company}, I will learn [core product lines] and the regulatory and pricing structure of ${d.regions||'[target markets]'} so I can handle [responsibilities] independently.\nWithin three years, I aim to achieve [N new accounts, N% revenue growth] in ${d.regions||'[target markets]'}.\nLong term, I want to lead [new market entry and local partnership building] as an overseas sales specialist.`
+ }
+};
+
+function clShell(){
+  document.getElementById('coverletter').innerHTML = `<div class="panel cl" id="clPanel"><h2>✍️ 자소서 도우미</h2>
+  <p class="hint">이력서 내용으로 문항별 <b>초안 뼈대</b>를 만들고, 글자 수·진부한 표현·수치·공고 키워드를 점검해요. 초안은 지금 편집 중인 언어(한국어/영어)로 만들어집니다.</p>
+  <div class="row2"><div><label>지원 회사</label><input id="clCompany" placeholder="예) ○○코스메틱"></div><div><label>대표 브랜드/제품</label><input id="clItem" placeholder="예) 시카 크림 라인"></div></div>
+  <label>문항</label><div class="chips" id="clTabs"></div>
+  <div class="tip" id="clGuide" style="margin-top:10px"></div>
+  <div class="clbar"><button class="chip" id="clDraft">🪄 초안 뼈대 만들기</button>
+   <select id="clLimit">${[500,700,1000,1500].map(n=>`<option value="${n}">${n}자 제한</option>`).join('')}</select></div>
+  <textarea id="clText" placeholder="초안 뼈대를 만들거나 직접 작성하세요."></textarea>
+  <div id="clCheck"></div>
+  <button class="copy" id="clPrompt">📋 Claude 첨삭 요청문 복사</button>
+  <p class="note">복사한 요청문을 Claude 대화창에 붙여넣으면 문항·공고 키워드·내 이력이 함께 전달되어 더 정확하게 첨삭받을 수 있어요. 이력서의 이름·연락처는 포함되지 않아요.</p></div>`;
+  const $=id=>document.getElementById(id);
+  $('clTabs').onclick=e=>{const b=e.target.closest('[data-q]'); if(!b) return; CL.q=b.dataset.q; clSave(); clLoad()};
+  $('clText').oninput=e=>{CL.t[LANG][CL.q]=e.target.value; clSave(); clCheck()};
+  $('clCompany').oninput=e=>{CL.company=e.target.value; clSave(); clCheck()};
+  $('clItem').oninput=e=>{CL.item=e.target.value; clSave()};
+  $('clLimit').onchange=e=>{CL.limit=+e.target.value; clSave(); clCheck()};
+  $('clDraft').onclick=()=>{
+    const ta=$('clText');
+    if(ta.value.trim() && !confirm('작성 중인 내용을 초안 뼈대로 덮어쓸까요?')) return;
+    ta.value=DRAFTS[LANG][CL.q](clData()); CL.t[LANG][CL.q]=ta.value; clSave(); clCheck();
+  };
+  $('clPrompt').onclick=async e=>{
+    const btn=e.currentTarget, txt=$('clText').value.trim();
+    if(!txt){alert('먼저 초안을 작성해 주세요.');return}
+    const ok=await copyText(clPromptText());
+    const old=btn.textContent; btn.textContent=ok?'복사됨 ✓ Claude에 붙여넣으세요':'복사 실패: 직접 선택해 복사해 주세요';
+    setTimeout(()=>btn.textContent=old,2000);
+  };
+  clLoad();
+}
+function clLoad(){
+  const $=id=>document.getElementById(id);
+  $('clTabs').innerHTML=Object.entries(CL_Q).map(([k,v])=>`<button type="button" class="chip ${CL.q===k?'on':''}" data-q="${k}">${v.label}</button>`).join('');
+  $('clGuide').innerHTML=CL_Q[CL.q].guide;
+  $('clText').value=CL.t[LANG][CL.q]||'';
+  $('clCompany').value=CL.company; $('clItem').value=CL.item; $('clLimit').value=CL.limit;
+  clCheck();
+}
+function postKeywords(){
+  const t=(localStorage.getItem('gbr_post')||'').toLowerCase();
+  return t.trim().length<10?[]:KW.filter(k=>k.p.some(x=>t.includes(x)));
+}
+function clCheck(){
+  const box=document.getElementById('clCheck'); if(!box) return;
+  const txt=document.getElementById('clText').value, en=LANG==='en', limit=+CL.limit;
+  if(!txt.trim()){box.innerHTML='';return}
+  const low=txt.toLowerCase(), withSp=txt.length, noSp=txt.replace(/\s/g,'').length;
+  const over=withSp>limit, pct=Math.min(100,Math.round(withSp/limit*100));
+  const words=en?(txt.trim().split(/\s+/).length):0;
+  const rows=[]; const add=(ok,msg,sub='')=>rows.push(`<div class="ck">${ok?'✅':'⚠️'} ${msg}${sub?`<small>${sub}</small>`:''}</div>`);
+  const br=(txt.match(/\[[^\]]*\]/g)||[]).length;
+  add(br===0, br?`아직 채우지 않은 [ ] 안내가 ${br}개 있어요.`:'채우지 않은 [ ] 안내가 없어요.');
+  add(/\d/.test(txt),/\d/.test(txt)?'숫자(성과·규모)가 들어 있어요.':'숫자가 없어요.','건수·기간·금액·비율 중 하나라도 넣으면 설득력이 크게 올라요.');
+  const cl=CLICHE[LANG].filter(w=>low.includes(w));
+  add(cl.length===0, cl.length?`진부하기 쉬운 표현: ${cl.map(esc).join(', ')}`:'진부한 표현이 보이지 않아요.', cl.length?'추상어 대신 실제 행동·결과로 바꿔 보세요.':'');
+  if(CL.company.trim()) add(txt.includes(CL.company.trim()),txt.includes(CL.company.trim())?'지원 회사명이 언급돼 있어요.':'지원 회사명이 본문에 없어요.','회사 맞춤형 글인지 보여주는 가장 쉬운 신호예요.');
+  const sents=txt.split(/[.!?。]\s|\n/).map(s=>s.trim()).filter(Boolean);
+  const avg=sents.length?(en?words/sents.length:noSp/sents.length):0, lim=en?28:70;
+  add(avg<=lim,`평균 문장 길이 ${Math.round(avg)}${en?'단어':'자'}`+(avg>lim?' — 길어요.':''),avg>lim?'한 문장에 한 가지 내용만 담도록 나눠 보세요.':'');
+  const pk=postKeywords();
+  if(pk.length){
+    const hit=pk.filter(k=>k.p.some(x=>low.includes(x))), miss=pk.filter(k=>!hit.includes(k));
+    add(miss.length===0,`공고 키워드 반영 ${hit.length}/${pk.length}`,miss.length?`본문에 없는 키워드: ${miss.map(k=>esc(k.label)).join(', ')} (실제 경험이 있을 때만 녹이세요)`:'');
+  } else rows.push('<div class="ck">💡 <small style="display:inline">위쪽 공고 분석에 공고를 붙여넣으면 키워드 반영 여부도 점검해요.</small></div>');
+  box.innerHTML=`<div class="gauge ${over?'over':''}"><b>${withSp}자</b><div class="bar"><i style="width:${pct}%"></i></div><span>${en?`${words} words · `:''}공백 제외 ${noSp}자 / ${limit}자</span></div>${rows.join('')}`;
+}
+function clPromptText(){
+  const en=LANG==='en', q=CL_Q[CL.q], txt=document.getElementById('clText').value.trim(), d=clData();
+  const line=(l,v)=>v?`- ${l}: ${v}`:'';
+  const resume=[
+    line('희망 직무',S.position), line('담당 희망 지역',S.regions.join(', ')),
+    ...S.career.filter(c=>c.org||c.desc).map(c=>`- 경력: ${[c.org,c.role,c.period].filter(Boolean).join(' / ')}\n${c.desc||''}`),
+    ...S.global.filter(g=>g.title).map(g=>`- 해외 경험: ${[g.title,g.period].filter(Boolean).join(' / ')} ${g.desc||''}`),
+    line('어학',d.langs.join(', ')), line('자격증',d.certs.join(', ')), line('핵심 역량',S.skills.join(', '))
+  ].filter(Boolean).join('\n');
+  const kws=postKeywords().map(k=>k.label).join(', ');
+  return `뷰티 기업 해외영업 직무에 지원하는 ${CL.company.trim()||'(회사명 미정)'} 지원자의 자기소개서 초안입니다. 아래 기준으로 첨삭해 주세요.
+
+[문항] ${q.label}
+[글자 수 제한] ${CL.limit}자 (공백 포함)
+[작성 언어] ${en?'영어 (자연스러운 비즈니스 영어)':'한국어'}
+${CL.item.trim()?`[대표 브랜드/제품] ${CL.item.trim()}\n`:''}${kws?`[공고 핵심 키워드] ${kws}\n`:''}
+[내 이력 요약]
+${resume||'(미입력)'}
+
+[초안]
+${txt}
+
+[요청]
+1) 구조와 논리 흐름 점검 (각 문단이 문항에 답하는지)
+2) 수치·근거가 부족한 부분을 짚고, 무엇을 보강하면 좋을지 질문해 주세요 (없는 사실은 지어내지 말 것)
+3) 진부한 표현을 구체적 행동·결과 중심으로 교체
+4) 글자 수 제한에 맞춘 수정본 1개
+5) 수정한 이유를 3줄로 요약`;
+}
+async function copyText(t){
+  try{await navigator.clipboard.writeText(t);return true}catch{
+    const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
+    let ok=false; try{ok=document.execCommand('copy')}catch{} ta.remove(); return ok;
+  }
+}
+const _setLang = setLang;
+setLang = function(l){_setLang(l); clLoad()};
+document.getElementById('goCL').onclick=()=>document.getElementById('clPanel').scrollIntoView({behavior:'smooth',block:'start'});
+
 analysisShell();
+clShell();
+document.getElementById('post').addEventListener('input',()=>clCheck());
 document.getElementById('langKo').classList.toggle('on',LANG==='ko');
 document.getElementById('langEn').classList.toggle('on',LANG==='en');
 renderForm(); renderSheet();
