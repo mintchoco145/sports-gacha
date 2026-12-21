@@ -102,6 +102,7 @@ input:focus,textarea:focus{outline:2px solid var(--accent-soft);border-color:var
   <h1>GLOBAL BEAUTY RESUME<small>K-뷰티 해외영업 지원자를 위한 이력서 빌더</small></h1>
   <div class="btns">
     <div class="seg"><button id="langKo" class="on">한국어</button><button id="langEn">English</button></div>
+    <button id="cloudBtn" style="display:none">☁️ 로그인</button>
     <button id="goCL">✍️ 자소서</button>
     <button id="sample">예시 채우기</button>
     <button id="reset">초기화</button>
@@ -567,5 +568,7 @@ document.getElementById('langKo').classList.toggle('on',LANG==='ko');
 document.getElementById('langEn').classList.toggle('on',LANG==='en');
 renderForm(); renderSheet();
 </script>
+<script src="config.js"></script>
+<script src="cloud.js"></script>
 </body>
 </html>
