@@ -17,10 +17,15 @@
   h2 { font-size:1.35rem; }
   section p { color:#6b6482; margin-bottom:16px; }
   .character { display:block; width:100%; height:auto; border-radius:20px; background:#fff; }
-  .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
-  .grid img { display:block; width:100%; height:auto; border-radius:14px; transition:transform .15s; }
-  .grid a:hover img { transform:translateY(-4px); }
-  @media (max-width:760px) { .grid { grid-template-columns:repeat(2,1fr); gap:10px; } h1 { font-size:1.6rem; } }
+  .slider { max-width:min(460px, calc((100vh - 140px) * .8)); min-width:260px; margin:0 auto; }
+  .track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; border-radius:18px; }
+  .track::-webkit-scrollbar { display:none; }
+  .track img { flex:0 0 100%; width:100%; height:auto; scroll-snap-align:start; }
+  .controls { display:flex; justify-content:space-between; align-items:center; margin-top:14px; }
+  .controls button { font:inherit; font-weight:bold; background:#2e2745; color:#fff; border:0; border-radius:999px; padding:10px 22px; cursor:pointer; }
+  .controls button:disabled { opacity:.3; cursor:default; }
+  .count { font-weight:bold; }
+  @media (max-width:760px) { h1 { font-size:1.5rem; } header { padding:20px 16px 0; } header p { font-size:.85rem; } nav { margin-top:12px; } section { margin-top:18px; } h2 { font-size:1.15rem; } section p { margin-bottom:10px; } .controls { margin-top:10px; } }
   section[hidden] { display:none; }
   nav a:not([aria-current]) { background:#fff; color:#2e2745; box-shadow:inset 0 0 0 2px #2e2745; }
   footer { text-align:center; color:#6b6482; font-size:.82rem; padding:24px; }
@@ -36,27 +41,41 @@
   <section id="p1">
     <h2>1편 · 글로벌 라이프 도전기</h2>
     <p>미국과 일본, 외국어, 해외에서 일하기</p>
-    <div class="grid">
-      <a href="img/p1-1.webp" target="_blank" rel="noopener"><img src="img/p1-1.webp" alt="1편 · 글로벌 라이프 도전기 1/7" width="1080" height="1350" loading="lazy"></a>
-      <a href="img/p1-2.webp" target="_blank" rel="noopener"><img src="img/p1-2.webp" alt="1편 · 글로벌 라이프 도전기 2/7" width="1080" height="1350" loading="lazy"></a>
-      <a href="img/p1-3.webp" target="_blank" rel="noopener"><img src="img/p1-3.webp" alt="1편 · 글로벌 라이프 도전기 3/7" width="1080" height="1350" loading="lazy"></a>
-      <a href="img/p1-4.webp" target="_blank" rel="noopener"><img src="img/p1-4.webp" alt="1편 · 글로벌 라이프 도전기 4/7" width="1080" height="1350" loading="lazy"></a>
-      <a href="img/p1-5.webp" target="_blank" rel="noopener"><img src="img/p1-5.webp" alt="1편 · 글로벌 라이프 도전기 5/7" width="1080" height="1350" loading="lazy"></a>
-      <a href="img/p1-6.webp" target="_blank" rel="noopener"><img src="img/p1-6.webp" alt="1편 · 글로벌 라이프 도전기 6/7" width="1080" height="1350" loading="lazy"></a>
-      <a href="img/p1-7.webp" target="_blank" rel="noopener"><img src="img/p1-7.webp" alt="1편 · 글로벌 라이프 도전기 7/7" width="1080" height="1350" loading="lazy"></a>
+    <div class="slider">
+      <div class="track" tabindex="0">
+      <img src="img/p1-1.webp" alt="1편 · 글로벌 라이프 도전기 1/7" width="1080" height="1350" loading="lazy">
+      <img src="img/p1-2.webp" alt="1편 · 글로벌 라이프 도전기 2/7" width="1080" height="1350" loading="lazy">
+      <img src="img/p1-3.webp" alt="1편 · 글로벌 라이프 도전기 3/7" width="1080" height="1350" loading="lazy">
+      <img src="img/p1-4.webp" alt="1편 · 글로벌 라이프 도전기 4/7" width="1080" height="1350" loading="lazy">
+      <img src="img/p1-5.webp" alt="1편 · 글로벌 라이프 도전기 5/7" width="1080" height="1350" loading="lazy">
+      <img src="img/p1-6.webp" alt="1편 · 글로벌 라이프 도전기 6/7" width="1080" height="1350" loading="lazy">
+      <img src="img/p1-7.webp" alt="1편 · 글로벌 라이프 도전기 7/7" width="1080" height="1350" loading="lazy">
+      </div>
+      <div class="controls">
+        <button type="button" data-step="-1">‹ 이전</button>
+        <span class="count" aria-live="polite">1 / 7</span>
+        <button type="button" data-step="1">다음 ›</button>
+      </div>
     </div>
   </section>
   <section id="p2">
     <h2>2편 · K-뷰티 해외영업</h2>
     <p>시작하게 된 계기와 지금 준비하는 것</p>
-    <div class="grid">
-      <a href="img/p2-1.webp" target="_blank" rel="noopener"><img src="img/p2-1.webp" alt="2편 · K-뷰티 해외영업 1/7" width="1080" height="1350" loading="lazy"></a>
-      <a href="img/p2-2.webp" target="_blank" rel="noopener"><img src="img/p2-2.webp" alt="2편 · K-뷰티 해외영업 2/7" width="1080" height="1350" loading="lazy"></a>
-      <a href="img/p2-3.webp" target="_blank" rel="noopener"><img src="img/p2-3.webp" alt="2편 · K-뷰티 해외영업 3/7" width="1080" height="1350" loading="lazy"></a>
-      <a href="img/p2-4.webp" target="_blank" rel="noopener"><img src="img/p2-4.webp" alt="2편 · K-뷰티 해외영업 4/7" width="1080" height="1350" loading="lazy"></a>
-      <a href="img/p2-5.webp" target="_blank" rel="noopener"><img src="img/p2-5.webp" alt="2편 · K-뷰티 해외영업 5/7" width="1080" height="1350" loading="lazy"></a>
-      <a href="img/p2-6.webp" target="_blank" rel="noopener"><img src="img/p2-6.webp" alt="2편 · K-뷰티 해외영업 6/7" width="1080" height="1350" loading="lazy"></a>
-      <a href="img/p2-7.webp" target="_blank" rel="noopener"><img src="img/p2-7.webp" alt="2편 · K-뷰티 해외영업 7/7" width="1080" height="1350" loading="lazy"></a>
+    <div class="slider">
+      <div class="track" tabindex="0">
+      <img src="img/p2-1.webp" alt="2편 · K-뷰티 해외영업 1/7" width="1080" height="1350" loading="lazy">
+      <img src="img/p2-2.webp" alt="2편 · K-뷰티 해외영업 2/7" width="1080" height="1350" loading="lazy">
+      <img src="img/p2-3.webp" alt="2편 · K-뷰티 해외영업 3/7" width="1080" height="1350" loading="lazy">
+      <img src="img/p2-4.webp" alt="2편 · K-뷰티 해외영업 4/7" width="1080" height="1350" loading="lazy">
+      <img src="img/p2-5.webp" alt="2편 · K-뷰티 해외영업 5/7" width="1080" height="1350" loading="lazy">
+      <img src="img/p2-6.webp" alt="2편 · K-뷰티 해외영업 6/7" width="1080" height="1350" loading="lazy">
+      <img src="img/p2-7.webp" alt="2편 · K-뷰티 해외영업 7/7" width="1080" height="1350" loading="lazy">
+      </div>
+      <div class="controls">
+        <button type="button" data-step="-1">‹ 이전</button>
+        <span class="count" aria-live="polite">1 / 7</span>
+        <button type="button" data-step="1">다음 ›</button>
+      </div>
     </div>
   </section>
   <section id="about">
@@ -74,6 +93,30 @@
     tabs.forEach(a => a.getAttribute('href') === id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
+  document.querySelectorAll('.slider').forEach(slider => {
+    const track = slider.querySelector('.track');
+    const [prev, next] = slider.querySelectorAll('button');
+    const total = track.children.length;
+    let index = 0;
+    function mark(i) {
+      index = i;
+      slider.querySelector('.count').textContent = (i + 1) + ' / ' + total;
+      prev.disabled = i === 0;
+      next.disabled = i === total - 1;
+    }
+    function go(i) {
+      i = Math.max(0, Math.min(total - 1, i));
+      mark(i);
+      track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
+    }
+    prev.onclick = () => go(index - 1);
+    next.onclick = () => go(index + 1);
+    track.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); go(index + (e.key === 'ArrowRight' ? 1 : -1)); }
+    });
+    track.addEventListener('scrollend', () => { if (track.clientWidth) mark(Math.round(track.scrollLeft / track.clientWidth)); });
+    mark(0);
+  });
   addEventListener('hashchange', show);
   show();
 </script>
