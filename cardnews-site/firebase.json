@@ -1,0 +1,7 @@
+{
+  "hosting": {
+    "site": "global-life-challenge",
+    "public": "public",
+    "ignore": ["firebase.json", "**/.*"]
+  }
+}

@@ -1,0 +1,13 @@
+# sports-gacha 배포에 필요 없는 파일
+.claude
+.agents
+beauty-resume
+cardnews
+cardnews-site
+supabase
+x
+*.zip
+*.pdf
+CLAUDE.md
+WORKLOG.md
+glowlab

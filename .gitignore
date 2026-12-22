@@ -1,0 +1,15 @@
+.vercel
+
+# 임시·로컬 파일
+supabase/.temp/
+.firebase/
+
+# 별도 저장소(mintchoco145/beauty-resume)에서 관리하는 복사본
+beauty-resume/
+
+# 제출용·개인정보가 담길 수 있는 파일
+*.zip
+sports-gacha-plan.pdf
+
+# 별도 저장소(mintchoco145/glowlab) 복사본
+glowlab/

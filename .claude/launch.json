@@ -1,0 +1,1 @@
+{"version":"0.0.1","configurations":[{"name":"cardnews-site","runtimeExecutable":"python","runtimeArgs":["-m","http.server","5179","--bind","127.0.0.1","--directory","cardnews-site/public"],"port":5179}]}
