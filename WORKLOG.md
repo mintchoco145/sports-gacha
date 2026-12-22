@@ -15,5 +15,5 @@
 - GLOWLAB 시제품 제작 후 별도 저장소(glowlab)로 이동
 
 ## 다음 할 일
-- [ ] 원본과 복사본 중 `glowlab` 작업 위치 정하기
+- [x] 원본과 복사본 중 `glowlab` 작업 위치 정하기 → `my-home/glowlab`
 - [x] 변경 사항 커밋 (`chore/workspace-setup` 브랜치)
