@@ -10,6 +10,9 @@
 - 대시보드 백업: `Downloads`의 `growth-archive-backup-2026-12-23.json`(기록 1개), `growth-dashboard-backup-2026-12-23.zip`(원본 폴더+기록). zip은 USB에 복사함
 - 대시보드 로그아웃 (크롬, 앱 내 브라우저)
 - 바탕 화면 자료 압축(`Downloads\desktop-backup-2026-12-23.zip`)은 **실패**: C 드라이브 공간 부족. 불완전한 파일은 삭제함
+- 바탕 화면 자료를 USB(`D:\desktop-backup-2026-12-23.zip`, 약 1.9GB)에 백업. 파일 538개 모두 원본과 해시 일치 (`mintchoco_lover`, `beauty-resume` 폴더는 제외)
+- 세이브 지점 태그 `savepoint-2026-12-23` 생성 (`my-home`, `glowlab`, 로컬만)
+- 인계 스킬 `.claude/skills/handoff/SKILL.md` 추가
 
 ## 2026-12-22
 - 작업 공간 점검: 카드뉴스 원본을 `cardnews/source/`에 백업, 무시 설정과 협업 문서·스킬 추가
@@ -33,7 +36,7 @@
 
 ## 다음 할 일
 - [x] 실패한 `desktop-backup-2026-12-23.zip` 삭제
-- [ ] 바탕 화면 과제·취업 자료, `내_작업실`, `sports-gacha` zip·pdf 백업 (약 2GB, D 드라이브나 USB에 직접)
+- [x] 바탕 화면 과제·취업 자료, `내_작업실`, `sports-gacha` zip·pdf 백업 → USB(D:)
 - [ ] 과제 제출 확인: 수업 시트에 대시보드 링크, 강사님께 아카이브 주소 전달
 - [ ] 없어질 계정 대비: GitHub 로그인 메일을 개인 메일로 변경
 - [ ] (선택) 대시보드 프로젝트 카드 링크 3개, 푸터 "초안" 삭제
