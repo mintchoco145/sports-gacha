@@ -6,6 +6,10 @@
 - 사이트 열림 확인: 대시보드, 운동 뽑기, 카드뉴스, GLOWLAB, 뷰티 이력서
 - 대시보드(Firebase Firestore): 비공개 임시 기록으로 저장·새로고침 유지·삭제 확인 (임시 기록은 삭제함)
 - 운동 뽑기 DB(Supabase): 읽기 확인. 뷰티 이력서 DB(Supabase): 응답만 확인, 로그인 저장은 미확인
+- `chore/workspace-setup`을 `main`에 합치고 푸시 (`b790072`)
+- 대시보드 백업: `Downloads`의 `growth-archive-backup-2026-12-23.json`(기록 1개), `growth-dashboard-backup-2026-12-23.zip`(원본 폴더+기록). zip은 USB에 복사함
+- 대시보드 로그아웃 (크롬, 앱 내 브라우저)
+- 바탕 화면 자료 압축(`Downloads\desktop-backup-2026-12-23.zip`)은 **실패**: C 드라이브 공간 부족. 불완전한 파일은 삭제함
 
 ## 2026-12-22
 - 작업 공간 점검: 카드뉴스 원본을 `cardnews/source/`에 백업, 무시 설정과 협업 문서·스킬 추가
@@ -22,6 +26,16 @@
 - 오늘의 운동 뽑기 제작: 전체 순위(Supabase), 종목 추가, 하루 제한, 공유
 - GLOWLAB 시제품 제작 후 별도 저장소(glowlab)로 이동
 
+## 현재 파일 구조
+- `my-home/`: `index.html`·`config.js`(운동 뽑기), `supabase/`, `archive/`, `cardnews/`, `cardnews-site/`, `beauty-resume/`(복사본), `glowlab/`(자체 저장소)
+- 바깥: 바탕 화면의 `beauty-resume/`(실제 작업), `내_작업실/`(문서 지도, Git 없음)
+- 대시보드 원본: `G:\내 드라이브\평택대학교 AI 교육실습`
+
 ## 다음 할 일
+- [x] 실패한 `desktop-backup-2026-12-23.zip` 삭제
+- [ ] 바탕 화면 과제·취업 자료, `내_작업실`, `sports-gacha` zip·pdf 백업 (약 2GB, D 드라이브나 USB에 직접)
+- [ ] 과제 제출 확인: 수업 시트에 대시보드 링크, 강사님께 아카이브 주소 전달
+- [ ] 없어질 계정 대비: GitHub 로그인 메일을 개인 메일로 변경
+- [ ] (선택) 대시보드 프로젝트 카드 링크 3개, 푸터 "초안" 삭제
 - [x] 원본과 복사본 중 `glowlab` 작업 위치 정하기 → `my-home/glowlab`
 - [x] 변경 사항 커밋 (`chore/workspace-setup` 브랜치)
