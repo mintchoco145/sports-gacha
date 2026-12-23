@@ -13,6 +13,8 @@
 - 바탕 화면 자료를 USB(`D:\desktop-backup-2026-12-23.zip`, 약 1.9GB)에 백업. 파일 538개 모두 원본과 해시 일치 (`mintchoco_lover`, `beauty-resume` 폴더는 제외)
 - 세이브 지점 태그 `savepoint-2026-12-23` 생성 (`my-home`, `glowlab`, 로컬만)
 - 인계 스킬 `.claude/skills/handoff/SKILL.md` 추가
+- 위 기록과 스킬을 커밋해 `chore/workspace-setup`에 푸시 (`7ff7300`, `main`에는 미반영)
+- C 드라이브 여유 약 1.1GB → 7.46GB: npm 캐시와 오래된 임시 파일 삭제, Anaconda3 제거
 
 ## 2026-12-22
 - 작업 공간 점검: 카드뉴스 원본을 `cardnews/source/`에 백업, 무시 설정과 협업 문서·스킬 추가
@@ -30,15 +32,16 @@
 - GLOWLAB 시제품 제작 후 별도 저장소(glowlab)로 이동
 
 ## 현재 파일 구조
-- `my-home/`: `index.html`·`config.js`(운동 뽑기), `supabase/`, `archive/`, `cardnews/`, `cardnews-site/`, `beauty-resume/`(복사본), `glowlab/`(자체 저장소)
+- `my-home/`: `index.html`·`config.js`(운동 뽑기), `supabase/`, `archive/`, `cardnews/`, `cardnews-site/`, `beauty-resume/`(복사본), `glowlab/`(자체 저장소), `.claude/skills/`(`interview`, `wrapup`, `handoff`)
+- 백업: USB `D:\desktop-backup-2026-12-23.zip`
 - 바깥: 바탕 화면의 `beauty-resume/`(실제 작업), `내_작업실/`(문서 지도, Git 없음)
 - 대시보드 원본: `G:\내 드라이브\평택대학교 AI 교육실습`
 
 ## 다음 할 일
 - [x] 실패한 `desktop-backup-2026-12-23.zip` 삭제
 - [x] 바탕 화면 과제·취업 자료, `내_작업실`, `sports-gacha` zip·pdf 백업 → USB(D:)
-- [ ] 과제 제출 확인: 수업 시트에 대시보드 링크, 강사님께 아카이브 주소 전달
-- [ ] 없어질 계정 대비: GitHub 로그인 메일을 개인 메일로 변경
+- [x] 과제 제출 확인: 수업 시트에 대시보드 링크, 강사님께 아카이브 주소 전달 (2026-12-23 본인 확인)
+- [x] GitHub 로그인 메일 변경: 필요 없음 (본인 계정 사용, 2026-12-23 본인 확인)
 - [ ] (선택) 대시보드 프로젝트 카드 링크 3개, 푸터 "초안" 삭제
 - [x] 원본과 복사본 중 `glowlab` 작업 위치 정하기 → `my-home/glowlab`
 - [x] 변경 사항 커밋 (`chore/workspace-setup` 브랜치)
